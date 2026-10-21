@@ -1,0 +1,331 @@
+\documentclass{tietreport}
+
+% TIET report template dependencies
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage[
+  date=year,
+  style=alphabetic,
+  backend=biber,
+  sorting=nty,
+  maxnames=5,
+  minnames=3,
+  maxalphanames=4,
+  minalphanames=3,
+  backref=true,
+  doi=false,
+  isbn=false,
+  url=true,
+  eprint=false
+]{biblatex}
+\addbibresource{references.bib}
+
+% ===================== TITLE PAGE =====================
+\TitlePageHeader{%
+  UCS503 -- Software Engineering%
+}
+
+\ProjectTitle{%
+  RecoverCare: Patient Recovery Tracking and Monitoring System%
+}
+
+\ProjectSubTitle{%
+  A Web-Based Recovery Monitoring Platform with Machine-Learning-Assisted Trajectory Classification%
+}
+
+\author{%
+  \texttt{1024030002} Pulkit Sareen \\
+  \texttt{1024030003} Shivam Singh \\
+  \texttt{1024030005} Daksh Anand%
+}
+
+% Intentionally left blank for the group number.
+\TitlePageSubText{%
+  Group: \underline{\hspace{3cm}} \\
+  BE Third Year, CSE%
+}
+
+% Intentionally left blank for the faculty advisor.
+\AdvisorName{%
+  \underline{\hspace{6cm}}%
+}
+
+\TitlePageFooterText{{%
+    \large End-Semester Evaluation \\[0.2cm]
+    \bfseries Computer Science and Engineering Department%
+  } \\[0.15cm]
+  Thapar Institute of Engineering and Technology, Patiala%
+}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% ======================================================
+\chapter{Introduction}
+% ======================================================
+
+\section{Background and Context}
+Recovery following surgery or another clinical intervention often involves several days or weeks of symptom monitoring, medication adherence, prescribed exercises, and follow-up appointments. Information collected at separate visits can provide only a partial view of a patient's progress. A digital system that records regular check-ins and presents a longitudinal view can help patients and care professionals review the information available between appointments.
+
+RecoverCare is a web-based patient recovery tracking and monitoring prototype. Its user interface provides patient-oriented and healthcare-professional-oriented views. Patients can submit recovery check-ins, while the professional interface presents patient summaries, recovery history, care-plan information, alerts, and machine-learning-assisted recovery intelligence. A Python API connects the user interface to local care records and a trained classification model.
+
+The project is intended as a software-engineering prototype for organizing recovery information and demonstrating a predictive workflow, following the general practice of separating requirements, implementation, and evaluation in software engineering [\cite{sommerville2015,pressman2019}]. It is not a medical device, does not establish a diagnosis, and must not replace assessment by a qualified healthcare professional. In the supplied implementation, the model is trained using a synthetic recovery dataset; its outputs therefore require appropriate validation before any real-world clinical use.
+
+\section{Problem Statement}
+Recovery information can be fragmented across patient recollection, appointments, and separate notes. Without a consistent digital check-in process, it may be difficult for a care professional to review changes in symptoms and adherence over time. RecoverCare addresses this software problem by bringing check-in inputs, basic patient history, dashboard summaries, and a recovery-trajectory classification into one prototype application.
+
+The current project scope is deliberately limited. The supplied code includes a local persisted care store and a starter patient record rather than a production clinical database. Authentication is implemented through a mock authentication API, and the model dataset is synthetic. These constraints are important when interpreting the system's current capabilities.
+
+\section{Project Objectives}
+The main objectives of RecoverCare are:
+\begin{enumerate}
+  \item \textbf{Provide a digital check-in workflow:} collect recovery-related inputs such as pain, mobility, energy, sleep, medication adherence, exercise completion, symptoms, and optional images.
+  \item \textbf{Present recovery information clearly:} provide patient and professional views for summaries, history, care-plan details, and alerts.
+  \item \textbf{Integrate a machine-learning pipeline:} transform check-in inputs into model features and return a predicted recovery trajectory with class probabilities.
+  \item \textbf{Maintain local application state:} store the supplied patient-care data and a bounded history of check-in metrics using local JSON files.
+  \item \textbf{Establish a basis for evaluation:} document the implementation and define functional and integration tests without claiming unmeasured performance results.
+\end{enumerate}
+
+\section{Scope and Limitations}
+The supplied interface includes a landing page, login and role-based views, a patient dashboard, a multi-step check-in, a professional dashboard, patient listing, recovery intelligence, alerts, and a recovery-plan creation flow. The backend exposes endpoints for health status, care data, patient lookup, model features, check-in prediction, and image upload/retrieval.
+
+The scope does not include a verified production identity system, a managed database, integration with hospital information systems, clinical validation, or a demonstrated deployment at clinical scale. The application uses a local JSON care store and mock authentication. Image upload is implemented, but the model code does not analyse image contents; image uploads should therefore be understood as supporting attachments, not image-based diagnosis.
+
+% ======================================================
+\chapter{Methodology and Design}
+% ======================================================
+
+\section{System Architecture}
+RecoverCare follows a client--API--model arrangement. The React frontend collects user input and renders application views. The FastAPI backend validates request payloads, maps check-in answers to numeric features, loads the trained model artifacts, calculates a trajectory prediction, and updates local JSON records. The model-training script is separate from runtime inference.
+
+\begin{center}
+\begin{tabular}{|p{0.22\textwidth}|p{0.67\textwidth}|}
+\hline
+\textbf{Component} & \textbf{Responsibility} \\
+\hline
+React frontend & Landing/login screens, patient and professional routes, dashboards, check-in form, care-plan interface, recovery intelligence, and alerts. \\
+\hline
+API client modules & Send requests to the backend through the configured \texttt{/api} path. \\
+\hline
+FastAPI backend & Validate payloads, expose REST endpoints, process check-ins, load model artifacts, persist records, and serve uploaded files. \\
+\hline
+Preprocessing module & Convert categorical answers into numeric values and compute changes and rolling trends from prior check-ins. \\
+\hline
+Random Forest model & Classify a feature vector into a recovery trajectory class and return class probabilities. \\
+\hline
+Local persistence & JSON files store care data and patient metric history; serialized model/preprocessing artifacts are stored separately. \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{High-Level Workflow}
+The primary check-in workflow is as follows:
+\begin{enumerate}
+  \item A patient completes the check-in form in the React application.
+  \item The frontend sends a JSON payload to the backend endpoint \texttt{POST /check-in}. Optional images are uploaded separately through \texttt{POST /check-in/upload}.
+  \item The backend validates the structured payload using a Pydantic model and looks up the patient in the local care store.
+  \item The preprocessing functions map answers to numeric metrics, compare them with stored history, and calculate change and three-day trend features.
+  \item The backend builds a feature row in the saved training-column order, applies the stored scaler, and obtains a class prediction and probability distribution from the Random Forest model.
+  \item The response includes the trajectory, confidence, probabilities, fever-threshold flag, metrics used, generated check-in identifier, and submission timestamp.
+  \item The backend appends the metric history and updates the patient record and dashboard-facing fields in local JSON storage.
+\end{enumerate}
+
+\subsection{Application Routes and API Endpoints}
+The frontend uses React and React Router for separate patient and professional route groups [\cite{react}]. The Vite development configuration proxies requests from \texttt{/api} to the backend on \texttt{127.0.0.1:8001}, removing the \texttt{/api} prefix before forwarding the request.
+
+\begin{longtable}{|p{0.28\textwidth}|p{0.17\textwidth}|p{0.43\textwidth}|}
+\hline
+\textbf{Endpoint} & \textbf{Method} & \textbf{Purpose} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Endpoint} & \textbf{Method} & \textbf{Purpose} \\
+\hline
+\endhead
+\texttt{/health} & GET & Returns a simple API health status. \\
+\hline
+\texttt{/care} & GET & Returns the local care store used by the views. \\
+\hline
+\texttt{/patients/\{patient\_id\}} & GET & Retrieves a patient record or returns a not-found error. \\
+\hline
+\texttt{/model/features} & GET & Returns model feature names, supported surgery categories, and output classes. \\
+\hline
+\texttt{/check-in} & POST & Processes a check-in, runs model inference, and updates local patient/history records. \\
+\hline
+\texttt{/check-in/upload} & POST & Accepts an image upload and returns its generated filename and URL. \\
+\hline
+\texttt{/uploads/\{filename\}} & GET & Serves an uploaded file after checking that the resolved path is inside the upload directory. \\
+\hline
+\end{longtable}
+
+\section{Technical Stack}
+\begin{itemize}
+  \item \textbf{Frontend:} React 18, JavaScript modules, React Router, Vite, Tailwind CSS, Recharts, and Lucide React icons.
+  \item \textbf{Backend:} Python, FastAPI, Uvicorn, and Pydantic request/response models.
+  \item \textbf{Machine learning and data processing:} scikit-learn, pandas, and NumPy.
+  \item \textbf{Persistence:} JSON files for local care data and patient metric history; pickle files for the trained model and preprocessing objects.
+  \item \textbf{Development setup:} Vite's development server and proxy, plus a local ASGI server for the API.
+\end{itemize}
+
+\section{Implementation Details}
+
+\subsection{Frontend Modules}
+The frontend is organized into reusable components, contexts, API helpers, and page-level modules.
+\begin{itemize}
+  \item \textbf{Landing and login:} introduce the product and provide the current mock sign-in/sign-up flow.
+  \item \textbf{Authentication context and protected routes:} maintain the frontend's current user/session state and select views according to role. The supplied authentication helper is a mock implementation, not a production identity provider.
+  \item \textbf{Patient dashboard:} displays a patient-facing summary, medication items, exercises, and recovery information.
+  \item \textbf{Check-in page:} provides a multi-step workflow for subjective scores, adherence, sleep, symptoms, specific recovery variables, notes, and optional image attachments.
+  \item \textbf{Professional dashboard and patient listing:} present patient recovery summaries and access to patient-specific views.
+  \item \textbf{Recovery intelligence and alerts:} display trajectory-related information and alert-oriented UI elements.
+  \item \textbf{Create recovery plan:} provides a multi-step interface for selecting a patient and recovery type, configuring monitoring variables and duration, and reviewing the plan.
+\end{itemize}
+
+The frontend API helpers use the configured API base path, defaulting to \texttt{/api}. The care-data helper retrieves \texttt{/care}; the check-in helper submits JSON to \texttt{/check-in}, uploads images through multipart form data, and retrieves the model's feature metadata.
+
+\subsection{Backend API and Data Validation}
+The backend application is created with FastAPI, a Python framework for building APIs [\cite{fastapi}]. CORS is configured for the local Vite development origins. Pydantic defines the check-in request and prediction response. For example, the \texttt{feeling}, \texttt{pain}, and \texttt{energy} inputs have bounds from 0 to 10. The patient identifier and several check-in values have defaults, while lists and dictionaries use default factories to avoid sharing mutable defaults.
+
+At application startup, the backend creates the upload directory and loads the serialized model, scaler, label encoder, one-hot encoder, and feature-column list. If required model artifacts are missing, startup raises an error explaining that model training should be run first. This makes the model artifacts a runtime dependency.
+
+\subsection{Feature Engineering and History}
+The preprocessing module maps form values into model-aligned numeric metrics. Medication responses are mapped to adherence percentages: \textit{Yes} to 100, \textit{Partially} to 50, and \textit{No} to 0. Exercise completion uses a similar mapping. Sleep categories map to representative numeric values, and energy is used to derive fatigue as \(10-\text{energy}\) unless a specific fatigue value is provided.
+
+For pain, mobility, exercise adherence, sleep, and fatigue, the code computes the difference between the current value and the previous stored value. It also computes a short rolling trend using the current record and up to two preceding records. With no previous history, change and trend features are initialized to zero. The current implementation retains at most 30 metric records per patient in \texttt{patient\_history.json}; the patient-facing chart history is capped at 14 entries.
+
+\subsection{Machine-Learning Model}
+The model-training script reads a synthetic recovery dataset from the project model directory. The supplied dataset contains 21,000 rows and 21 columns, including patient identifiers, surgery type, recovery-day metrics, trajectory labels, and derived change/trend values. The training script drops the patient identifier, one-hot encodes surgery type, removes the pre-existing \texttt{surgery\_encoded} field, and uses the trajectory column as the target.
+
+The script splits the data into training, test, and validation partitions using a fixed random seed. A Random Forest classifier is configured with 300 trees, no maximum depth, a minimum leaf size of 3, square-root feature selection, bootstrap disabled, and class weights. The script fits the scaler on the training partition and evaluates the trained model on the validation partition before saving the model and preprocessing artifacts. Random Forest is an ensemble method available in scikit-learn [\cite{sklearnrf}].
+
+At inference time, the backend uses the saved feature-column order to construct one feature row, transforms it with the saved scaler, obtains the predicted class, and reads the probability for each class. The class label is returned as the trajectory; the largest class probability is exposed as the model confidence. This confidence is a model output and must not be interpreted as a calibrated probability of a patient's clinical outcome.
+
+The dataset labels present in the supplied CSV are \textit{On Track}, \textit{Delayed}, and \textit{Potentially Concerning}. The backend status mapping explicitly maps \textit{Normal}, \textit{On Track}, \textit{Delayed}, and \textit{Concerning}; any other trajectory label falls back to \textit{on-track} for the stored status. As the dataset uses \textit{Potentially Concerning}, this mismatch should be reviewed so that concerning predictions are represented consistently in the patient status field.
+
+\subsection{Care Data, Alerts, and Image Uploads}
+The backend loads and saves care information in \texttt{care\_store.json}, and stores per-patient metric history in \texttt{patient\_history.json}. If the care store does not exist, a default local record is created. The supplied store includes a starter doctor and patient record with medication items, exercises, an appointment, sample history, and an initially empty alert list. These records are starter/demo data and should not be treated as real patient data.
+
+The check-in response includes a fever alert flag when a provided temperature is greater than 38.0 degrees Celsius. This is a simple threshold rule in the code, not a diagnostic conclusion. The image-upload endpoint checks that the declared content type begins with \texttt{image/}, assigns a generated filename, and stores the file in the upload directory. The retrieval endpoint verifies that the resolved file path remains within that directory before serving it.
+
+\section{Data Flow and Design Considerations}
+The architecture separates user-interface concerns, API handling, feature transformation, inference, and persistence. This separation supports independent development and makes the check-in pipeline easier to inspect. The saved feature-column list also helps keep inference columns aligned with training columns.
+
+There are important design limitations. Local JSON writes are not designed for concurrent production traffic; the supplied authentication flow is not secure production authentication; serialized pickle artifacts should only be loaded from trusted sources; and the model is trained on synthetic rather than clinically validated data. In addition, uploaded images are stored but not analysed by the recovery classifier. These constraints define the prototype's current boundary and inform the future-work section.
+
+% ======================================================
+\chapter{Results and Evaluation}
+% ======================================================
+
+\section{Evaluation Approach}
+This chapter distinguishes implementation evidence from test results. The supplied project files demonstrate that the frontend pages, API routes, preprocessing functions, model-training script, serialized artifacts, and local persistence mechanisms are present. However, no reproducible test report, benchmark output, clinical validation report, or measured latency/throughput record was supplied with the project. Accordingly, this report does not claim that the system achieved particular response times, accuracy, throughput, or user-satisfaction values.
+
+\section{Functional Test Plan}
+The following test cases are proposed for execution before submission or deployment. Their inclusion documents the intended evaluation method; it does not mean the tests have already passed.
+
+\begin{longtable}{|p{0.08\textwidth}|p{0.34\textwidth}|p{0.31\textwidth}|p{0.13\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Test} & \textbf{Expected result} & \textbf{Status} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Test} & \textbf{Expected result} & \textbf{Status} \\
+\hline
+\endhead
+TC-01 & Request \texttt{GET /health}. & API returns a health status response. & Not run here \\
+\hline
+TC-02 & Request \texttt{GET /care}. & API returns the local care store or initializes the default store if absent. & Not run here \\
+\hline
+TC-03 & Request a nonexistent patient identifier. & API returns HTTP 404 with a patient-not-found message. & Not run here \\
+\hline
+TC-04 & Submit a valid check-in for the starter patient. & API returns a trajectory, probabilities, metrics, identifier, timestamp, and fever flag; local history is updated. & Not run here \\
+\hline
+TC-05 & Submit pain, energy, or feeling values outside the declared bounds. & Request validation rejects invalid bounded fields. & Not run here \\
+\hline
+TC-06 & Submit an image upload with a non-image content type. & API rejects the upload with HTTP 400. & Not run here \\
+\hline
+TC-07 & Retrieve an upload using a path that resolves outside the upload directory. & API rejects the request rather than serving an arbitrary file. & Not run here \\
+\hline
+TC-08 & Submit repeated check-ins for one patient. & Metric history is capped at 30 records and displayed chart history at 14 entries. & Not run here \\
+\hline
+TC-09 & Build and preview the frontend. & Vite build completes and routes render without runtime errors. & Not run here \\
+\hline
+TC-10 & Compare predictions against a held-out, clinically appropriate dataset. & Report class-wise precision, recall, F1, confusion matrix, and calibration only after the experiment is performed. & Not run here \\
+\hline
+\end{longtable}
+
+\section{Machine-Learning Evaluation Metrics}
+The training script prints a validation accuracy value when executed, but the project materials supplied for this report do not include a verified run log containing that value. It would be misleading to insert an invented score. When the model is evaluated, accuracy should be reported alongside class-wise precision, recall, F1-score, and a confusion matrix because the trajectory labels are not equally represented in the synthetic dataset. Probability calibration and evaluation on data independent of the synthetic generator would also be needed before interpreting confidence values.
+
+For a classification task, accuracy can be calculated as
+\[
+\text{Accuracy}=\frac{\text{Number of correct predictions}}{\text{Total number of predictions}}.
+\]
+For a particular class, precision and recall are defined as
+\[
+\text{Precision}=\frac{TP}{TP+FP}, \qquad
+\text{Recall}=\frac{TP}{TP+FN},
+\]
+where \(TP\), \(FP\), and \(FN\) denote true positives, false positives, and false negatives. The F1-score is the harmonic mean of precision and recall. These values should be calculated from recorded predictions rather than estimated or assumed; standard classification metrics and their interpretation are documented in scikit-learn [\cite{sklearnmetrics}].
+
+\section{Performance Metrics}
+No measured API response time, throughput, memory use, concurrent-user capacity, or frontend load-time results were supplied. The following measurements should be collected in a repeatable test environment if performance evaluation is required:
+\begin{itemize}
+  \item median and 95th-percentile latency for \texttt{/care} and \texttt{/check-in};
+  \item successful and failed request counts under a documented load;
+  \item model inference time separated from total API time;
+  \item frontend build result and browser-console errors; and
+  \item storage behaviour under repeated or concurrent check-ins.
+\end{itemize}
+No numerical target or achieved value is stated here because one cannot be established from the supplied source files alone.
+
+\section{Analysis}
+The implementation establishes an end-to-end prototype path from user check-in through preprocessing, classification, response generation, and local record update. It also separates training artifacts from the runtime API and provides distinct frontend views for patient and professional workflows. These are implementation-level observations, not evidence of clinical effectiveness or production readiness.
+
+The main risks and challenges are:
+\begin{itemize}
+  \item \textbf{Synthetic training data:} the model's apparent performance on synthetic data may not generalize to real patients.
+  \item \textbf{Class-label consistency:} the label \textit{Potentially Concerning} in the dataset does not exactly match the backend's explicit \textit{Concerning} status mapping.
+  \item \textbf{Prototype persistence:} JSON files are simple to inspect but lack transactions, access controls, and concurrency guarantees expected of a production database.
+  \item \textbf{Authentication:} the supplied mock authentication helper must be replaced before any real patient information is handled.
+  \item \textbf{Clinical safety:} fever thresholds and ML trajectories are informational software outputs and require clinical oversight; they are not diagnoses or treatment instructions.
+  \item \textbf{Testing evidence:} automated and integration tests, measured performance results, and usability feedback should be collected and retained as part of a complete evaluation.
+\end{itemize}
+
+% ======================================================
+\chapter{Conclusion}
+% ======================================================
+
+\section{Summary of Work}
+RecoverCare is a web-based prototype for patient recovery tracking and monitoring. Its React frontend provides patient and healthcare-professional interfaces, including a patient dashboard, multi-step check-in, professional dashboard, patient listing, recovery-intelligence view, alerts, and a recovery-plan creation flow. The FastAPI backend exposes REST endpoints for care data, patient lookup, check-in processing, model metadata, and image upload/retrieval.
+
+The check-in pipeline maps categorical and numeric responses into model features, derives changes and short rolling trends from stored history, scales the resulting feature row, and invokes a saved Random Forest classifier. The backend returns the predicted trajectory and class probabilities and updates local JSON records. The supplied code also contains simple temperature-threshold logic and path validation for uploaded-file retrieval.
+
+\section{Key Findings}
+\begin{itemize}
+  \item The codebase demonstrates an integrated frontend, API, preprocessing, model-inference, and local-persistence workflow.
+  \item The model pipeline is based on a synthetic recovery dataset; its outputs are suitable for demonstrating software integration but are not evidence of clinical validity.
+  \item The supplied implementation contains limitations that should be addressed before broader use, especially mock authentication, JSON-file persistence, the trajectory-label mapping mismatch, and the absence of documented test/benchmark results.
+\end{itemize}
+
+\section{Future Work and Recommendations}
+\begin{enumerate}
+  \item \textbf{Strengthen identity and access control:} replace mock authentication with secure server-side authentication, role-based authorization, session management, and audit logging.
+  \item \textbf{Adopt a managed database:} migrate local JSON persistence to a transactional database with schema validation, backups, and appropriate access controls.
+  \item \textbf{Validate the model:} evaluate with appropriately governed real-world data, report class-wise metrics and calibration, assess subgroup performance, and document limitations with clinical experts.
+  \item \textbf{Fix label consistency:} align all training labels, API responses, and UI status mappings, including the \textit{Potentially Concerning} class.
+  \item \textbf{Improve monitoring and testing:} add automated unit, API integration, end-to-end, security, and performance tests; store reproducible test results.
+  \item \textbf{Improve clinical safety:} present predictions as decision-support information only, make uncertainty visible, define escalation pathways with qualified professionals, and avoid autonomous medical decisions.
+  \item \textbf{Harden file handling:} validate file size and format, use generated storage names, restrict access, and apply malware scanning and retention rules before deployment.
+  \item \textbf{Plan deployment carefully:} configure secrets, HTTPS, logging, monitoring, dependency updates, backups, and privacy controls appropriate to the intended jurisdiction and users.
+\end{enumerate}
+
+\section{Final Remarks}
+The project demonstrates how web application engineering and a machine-learning inference pipeline can be combined into a recovery-monitoring workflow. Its current value is as an educational prototype and a basis for further software-engineering work. Reliable use in healthcare would require security hardening, more robust persistence, formal testing, independent model validation, and clinical governance.
+
+% ======================================================
+\printbibliography[heading=bibintoc]
+\end{document}
