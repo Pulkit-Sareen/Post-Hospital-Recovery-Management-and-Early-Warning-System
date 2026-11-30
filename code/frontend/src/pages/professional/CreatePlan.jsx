@@ -410,12 +410,12 @@ function StepVariables({ recoveryType, variables, updateVariable, addCustomVaria
               role="switch"
               aria-checked={v.enabled}
               onClick={() => updateVariable(i, { enabled: !v.enabled })}
-              className={`w-10 h-5.5 rounded-full relative transition-colors shrink-0 ${v.enabled ? 'bg-primary' : 'bg-slate-300'}`}
-              style={{ height: 22 }}
+              className={`w-11 h-6 rounded-full relative transition-colors shrink-0 p-0.5 focus:outline-none ${v.enabled ? 'bg-primary' : 'bg-slate-300'}`}
             >
               <span
-                className="absolute top-0.5 w-4.5 h-4.5 bg-white rounded-full shadow transition-transform"
-                style={{ width: 18, height: 18, transform: v.enabled ? 'translateX(20px)' : 'translateX(2px)' }}
+                className={`block w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${
+                  v.enabled ? 'translate-x-5' : 'translate-x-0'
+                }`}
               />
             </button>
 

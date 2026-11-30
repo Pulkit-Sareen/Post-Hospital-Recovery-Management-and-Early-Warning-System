@@ -40,7 +40,10 @@ export default function Doctors() {
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Full name"><input required className="input-field" value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Dr. Jane Doe" /></Field>
           <Field label="Professional email"><input required type="email" className="input-field" value={form.email} onChange={(e) => update('email', e.target.value)} /></Field>
-          <Field label="Temporary password"><input required minLength="8" type="password" className="input-field" value={form.password} onChange={(e) => update('password', e.target.value)} /><span className="text-xs text-ink-muted">At least 8 characters.</span></Field>
+          <Field label="Temporary password">
+            <input required minLength="8" type="password" className="input-field" value={form.password} onChange={(e) => update('password', e.target.value)} />
+            <span className="text-xs text-ink-muted mt-1 block">At least 8 characters.</span>
+          </Field>
           <Field label="Specialty / department"><input required className="input-field" value={form.specialty} onChange={(e) => update('specialty', e.target.value)} placeholder="Orthopedic Surgery" /></Field>
           <Field label="Recovery specialty"><select required className="input-field" value={form.surgery_type} onChange={(e) => update('surgery_type', e.target.value)}><option value="">Select specialty</option>{RECOVERY_TYPES.map((type) => <option key={type}>{type}</option>)}</select></Field>
           <Field label="License number"><input required className="input-field" value={form.license_number} onChange={(e) => update('license_number', e.target.value)} /></Field>
