@@ -1,0 +1,1215 @@
+\documentclass{tietreport}
+
+% Single-sided layout: no blank pages before chapters
+\makeatletter
+\@twosidefalse
+\@mparswitchfalse
+\@openrightfalse
+\makeatother
+
+% Import images
+\usepackage{graphicx}
+
+% Additional packages used in this report
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+
+\definecolor{rcteal}{HTML}{0F8A7E}
+\definecolor{rcblue}{HTML}{257DE0}
+\definecolor{rcgrey}{HTML}{F2F4F5}
+\definecolor{rcline}{HTML}{5F6B73}
+\definecolor{codebg}{HTML}{F7F7F7}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, columns=fullflexible,
+  keywordstyle=\color{rcblue}\bfseries,
+  commentstyle=\color{black!55}\itshape,
+  stringstyle=\color{rcteal},
+  showstringspaces=false, xleftmargin=4pt, xrightmargin=4pt
+}
+
+\tikzset{
+  box/.style={draw=rcline, rounded corners=3pt, fill=white, align=center,
+              font=\footnotesize, minimum height=8mm, inner sep=4pt},
+  tbox/.style={box, fill=rcteal!8, draw=rcteal},
+  bbox/.style={box, fill=rcblue!8, draw=rcblue},
+  gbox/.style={box, fill=rcgrey},
+  arr/.style={-{Stealth[length=2.2mm]}, draw=rcline, thick},
+  darr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, draw=rcline, thick},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt},
+}
+
+\newsavebox{\stickbox}
+\sbox{\stickbox}{\tikz[line width=0.7pt, draw=rcline]{%
+  \draw (0,0.36) circle (0.09);
+  \draw (0,0.27) -- (0,0.06) (-0.14,0.2) -- (0.14,0.2)
+        (0,0.06) -- (-0.1,-0.12) (0,0.06) -- (0.1,-0.12);}}
+\newcommand{\stick}{\usebox{\stickbox}}
+
+\captionsetup{font=small, labelfont=bf}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=rcblue, urlcolor=rcblue}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt, topsep=4pt}
+
+% Bibliography configuration
+\usepackage[
+  date=year,
+  style=alphabetic,
+  backend=biber,
+  sorting=nty,
+  maxnames=5,
+  minnames=3,
+  maxalphanames=4,
+  minalphanames=3,
+  backref=true,
+  doi=false,
+  isbn=false,
+  url=false,
+  eprint=false
+]{biblatex}
+\addbibresource{references.bib}
+
+%% ==================================================
+%% CUSTOMIZE THESE FIELDS FOR YOUR PROJECT
+%% ==================================================
+
+% Course/Lab header
+\TitlePageHeader{%
+  UCS503 - Software Engineering Project Report%
+}
+
+% Main project title
+\ProjectTitle{%
+  RecoverCare%
+}
+
+% Subtitle or project description
+\ProjectSubTitle{%
+  A Post-Hospital Recovery Management and\\
+  Machine-Learning Early-Warning System%
+}
+
+% Student information (up to 4 students)
+\author{%
+  \texttt{1024030002} Pulkit Sareen \\
+  \texttt{1024030003} Shivam Singh \\
+  \texttt{1024030005} Daksh Anand%
+}
+
+% Group number, degree, year, program
+\TitlePageSubText{%
+  Group: \texttt{XXXX} BE Fourth Year, CSBS%
+}
+
+% Faculty advisor/guide name
+\AdvisorName{%
+  Dr. Faculty Member Name%
+}
+
+% Evaluation period and department info
+\TitlePageFooterText{{%
+    \large End-Semester Evaluation \\[0.2cm]
+    \bfseries Computer Science and Engineering
+    Department%
+  } \\[0.15cm]
+  Thapar Institute of Engineering and Technology,
+  Patiala%
+}
+
+%% ==================================================
+
+\begin{document}
+
+% Generate title page
+\maketitle
+
+% Table of contents (auto-generated from chapters)
+\setcounter{tocdepth}{1}
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ===== CHAPTER 1: INTRODUCTION =====
+
+\chapter{Introduction}
+
+\section{Background and Context}
+
+Recovery after surgery does not end at hospital discharge. For most of the
+weeks that follow, the patient is at home and the clinical team sees them
+only at scheduled follow-up visits. Problems that develop between those
+visits---pain that stops improving, mobility that stalls, missed
+medication, rising fatigue, or a fever---are often noticed late, because
+the only channel for reporting them is a phone call or an unscheduled
+visit. Remote patient monitoring (RPM) addresses this gap by collecting
+structured data from patients outside the clinic, and systematic reviews
+report that it can support earlier intervention when the collected data
+is acted on \cite{vegesna2017}.
+
+\textbf{RecoverCare} is a full-stack web application built around this
+idea. Patients complete a short guided check-in every day; the system
+converts their answers into numerical recovery metrics, adds
+day-over-day and three-day trend features, and passes them to a trained
+Random Forest classifier that labels the patient's recovery
+\emph{trajectory}. Clinicians see the result, its confidence, the
+underlying metric changes and the patient's history in a dedicated
+professional portal, together with alerts, appointments, analytics and
+recovery-plan management.
+
+RecoverCare is a \emph{decision-support} prototype. It does not diagnose,
+prescribe, or replace clinical judgement, and every model output in the
+user interface carries a disclaimer to that effect.
+
+\subsection{Problem Statement}
+
+Post-operative follow-up today has three weaknesses that this project
+targets:
+
+\begin{enumerate}
+  \item \textbf{Low observation frequency.} Clinicians observe the patient
+    at a handful of discrete visits, while deterioration is a continuous
+    process.
+  \item \textbf{Unstructured, inconsistent reporting.} When patients do
+    report, it is in free-form conversation, which is hard to compare
+    across days or across patients.
+  \item \textbf{No prioritisation signal.} A clinician responsible for many
+    discharged patients has no consistent way of knowing which of them
+    needs attention first.
+\end{enumerate}
+
+The problem addressed is therefore: \emph{design and build a system that
+collects structured daily recovery data from post-surgical patients,
+turns it into a consistent trajectory assessment using machine learning,
+and presents that assessment to clinicians in a form they can act on.}
+The prototype supports four procedures---Appendectomy, Caesarean section
+(C-Section), Coronary Artery Bypass Grafting (CABG) and Knee
+Replacement---each with its own monitoring template.
+
+\section{Project Objectives}
+
+\begin{enumerate}
+  \item \textbf{Structured patient data capture:} Provide a mobile-first,
+    four-step daily check-in that records general well-being, adherence,
+    procedure-specific variables, symptoms, temperature and optional
+    photographs, completable in under two minutes.
+  \item \textbf{Trajectory classification:} Train a multi-class classifier
+    that labels each check-in as \emph{On Track}, \emph{Delayed} or
+    \emph{Potentially Concerning}, with a target macro-F1 of at least
+    $0.80$ and recall of at least $0.70$ on the Potentially Concerning
+    class on held-out data.
+  \item \textbf{Clinical portal:} Give clinicians a role-protected portal
+    with a dashboard, patient list, per-patient recovery intelligence,
+    alerts, appointments, analytics, recovery-plan creation and
+    configurable thresholds.
+  \item \textbf{Secure, modular architecture:} Separate the user
+    interface, REST API, feature-engineering and model-inference layers;
+    hash passwords with bcrypt and authenticate with signed JWTs.
+  \item \textbf{Responsive inference:} Return a prediction for a check-in
+    in well under one second (target: $< 200$\,ms server-side), so the
+    result can be shown immediately after submission.
+\end{enumerate}
+
+\section{Scope}
+
+\paragraph{In scope.} Patient and professional registration and login;
+recovery-plan creation; daily check-ins with image upload; ML-based
+trajectory classification with confidence and class probabilities;
+fever flagging; longitudinal history; clinician dashboards, alerts,
+appointments and analytics; specialty-scoped and administrator views;
+care-team messaging; practice settings.
+
+\paragraph{Out of scope.} RecoverCare is not an electronic health record,
+a medical device or an emergency service. It does not analyse uploaded
+images (they are stored for the clinician to view), does not send real
+e-mail or SMS notifications, and does not integrate with hospital
+systems, pharmacies or wearables. All model training data is synthetic.
+
+\section{Report Organisation}
+
+Chapter~\ref{ch:requirements} specifies the requirements and models the
+system's users and data flows. Chapter~\ref{ch:design} describes the
+development process, architecture, data design, machine-learning pipeline
+and the implementation of each module. Chapter~\ref{ch:results} presents
+testing, model evaluation and performance results, and
+Chapter~\ref{ch:conclusion} concludes with findings, known limitations
+and future work.
+
+% ===== CHAPTER 2: REQUIREMENTS =====
+
+\chapter{Requirements Analysis}
+\label{ch:requirements}
+
+\section{Stakeholders and Actors}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  \textbf{Actor} & \textbf{Goals and responsibilities} \\
+  \midrule
+  Patient & Registers or logs in; views a recovery dashboard; submits a
+    daily check-in; views history, appointments and care-team messages. \\
+  Healthcare professional & Creates recovery plans and patient records;
+    monitors the patient cohort for their surgical specialty; reviews
+    recovery intelligence and alerts; schedules appointments; edits
+    medications; messages patients. \\
+  Administrator & A professional with \texttt{is\_admin} set. Sees all
+    specialties, can switch cohort scope, adds clinicians to the
+    directory and manages practice settings. \\
+  ML model (system actor) & Classifies each check-in into a recovery
+    trajectory with class probabilities. \\
+  \bottomrule
+\end{tabularx}
+\caption{Actors of the RecoverCare system}
+\label{tab:actors}
+\end{table}
+
+\section{Use-Case Model}
+
+Figure~\ref{fig:usecase} summarises the main use cases.  The patient and
+professional sides meet in the ``Submit daily check-in'' use case, which
+\emph{includes} the model's ``Classify trajectory'' use case; every
+professional use case is available to the administrator, who additionally
+manages clinicians and scope.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  uc/.style={rectangle, rounded corners=3.2mm, draw=rcline, fill=rcteal!6, font=\scriptsize,
+             minimum width=34mm, minimum height=6.5mm, inner sep=2pt, align=center},
+  actor/.style={font=\scriptsize\bfseries, align=center}]
+  \def\dy{1.0}
+  \node[uc] (u1) at (0,0) {Register / log in};
+  \node[uc] (u2) at (0,-\dy) {View recovery dashboard};
+  \node[uc] (u3) at (0,-2*\dy) {Submit daily check-in};
+  \node[uc] (u4) at (0,-3*\dy) {Upload symptom photo};
+  \node[uc] (u5) at (0,-4*\dy) {View history \& visits};
+  \node[uc] (u6) at (0,-5*\dy) {Message care team};
+  \node[uc, fill=rcblue!10] (m1) at (4.0,-2*\dy) {Classify trajectory};
+  \node[uc] (p1) at (8.0,0) {Create recovery plan};
+  \node[uc] (p2) at (8.0,-\dy) {Monitor patient cohort};
+  \node[uc] (p3) at (8.0,-2*\dy) {Review recovery insights};
+  \node[uc] (p4) at (8.0,-3*\dy) {Review / dismiss alerts};
+  \node[uc] (p5) at (8.0,-4*\dy) {Schedule appointment};
+  \node[uc] (p6) at (8.0,-5*\dy) {Configure thresholds};
+  \node[uc] (a1) at (8.0,-6.2*\dy) {Manage clinicians};
+  \node[draw=rcline, dashed, rounded corners, inner sep=4mm,
+        fit=(u1)(p1)(a1)(u6), label={[font=\footnotesize\bfseries]above:RecoverCare}] (sys) {};
+  \node[actor] (pat) at (-2.8,-2.5*\dy) {\stick\\Patient};
+  \node[actor] (pro) at (10.75,-2.5*\dy) {\stick\\Healthcare\\professional};
+  \node[actor] (adm) at (10.75,-6.2*\dy) {\stick\\Administrator};
+  \node[actor] (ml) at (4.0,-5.4*\dy) {\stick\\ML model};
+  \foreach \u in {u1,u2,u3,u4,u5,u6} \draw[rcline] (pat.east) -- (\u.west);
+  \foreach \u in {p1,p2,p3,p4,p5,p6} \draw[rcline] (pro.west) -- (\u.east);
+  \draw[rcline] (pro.north) |- ($(u1.north)+(0,0.2)$) -- (u1.north);
+  \draw[rcline] (adm.west) -- (a1.east);
+  \draw[-{Triangle[open,length=2.5mm]}, rcline] (adm.north) -- (pro.south);
+  \draw[rcline] (ml.north) -- (m1.south);
+  \draw[arr, dashed, thin] (u3.east) -- node[lbl, above=3pt, font=\tiny] {$\ll$include$\gg$} (m1.west);
+  \draw[arr, dashed, thin] (u4.north) -- node[lbl, right=2pt, font=\tiny] {$\ll$extend$\gg$} (u3.south);
+\end{tikzpicture}
+\caption{Use-case diagram}
+\label{fig:usecase}
+\end{figure}
+
+\section{Functional Requirements}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+  \toprule
+  \textbf{ID} & \textbf{Requirement} & \textbf{Status} \\
+  \midrule
+  FR1 & Users register and log in as \emph{patient} or \emph{professional};
+        the server rejects a login made from the wrong role tab. & Done \\
+  FR2 & Front-end routes are protected by role; unauthenticated users are
+        redirected to the login page. & Done \\
+  FR3 & A professional creates a patient and recovery plan through a
+        five-step wizard (patient, recovery type, variables, duration,
+        review). & Done \\
+  FR4 & A patient completes a four-step check-in (well-being, activities,
+        procedure-specific variables, symptoms/temperature/photo). & Done \\
+  FR5 & The server converts each check-in into features, runs the model
+        and returns trajectory, confidence and class probabilities. & Done \\
+  FR6 & A temperature above 38\,\textdegree C raises a fever flag in the
+        response. & Done \\
+  FR7 & The system keeps a rolling 30-day metric history per patient and a
+        14-point display history. & Done \\
+  FR8 & Clinicians see a dashboard, patient list, recovery intelligence
+        with anomaly signals, alerts, appointments and analytics. & Done \\
+  FR9 & Specialty doctors see only their surgical field; administrators see
+        all fields and can switch scope. & Done (UI) \\
+  FR10 & Patients upload symptom/swelling images (image MIME only,
+        $\le 10$\,MiB). & Done \\
+  FR11 & Clinicians configure fever, pain-spike, mobility-drop and model
+        confidence thresholds. & Partial \\
+  FR12 & Patients and the care team exchange notes, pushed live over an
+        authenticated WebSocket. & Done \\
+  FR13 & Alerts are generated automatically from thresholds and model
+        output. & Planned \\
+  \bottomrule
+\end{tabularx}
+\caption{Functional requirements and implementation status}
+\label{tab:fr}
+\end{table}
+
+FR11 is marked \emph{partial} because the thresholds are validated and
+persisted but are not yet read by the inference path (the fever rule
+uses a fixed 38\,\textdegree C). FR13 is planned: the alerts currently
+shown come from the seeded data store and can be dismissed, but the API
+does not create new alerts.
+
+\section{Non-Functional Requirements}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  \textbf{Attribute} & \textbf{Requirement} \\
+  \midrule
+  Performance & Server-side check-in processing (including inference)
+    $< 200$\,ms; ML artifacts loaded once at start-up. \\
+  Usability & Mobile-first patient flow with sliders and single-tap
+    choices; plain-language help text on every question. \\
+  Security & bcrypt password hashing; HS256 JWTs with expiry; configurable
+    CORS origins; upload type, size and path-traversal checks. \\
+  Reliability & Inputs validated at the API boundary with Pydantic;
+    invalid requests rejected with 4xx codes rather than failing
+    inside the model. \\
+  Maintainability & Layered modules (UI, API, preprocessing, model); the
+    feature schema is saved with the model so training and inference
+    cannot drift silently. \\
+  Reproducibility & Fixed random seeds; a single script retrains the model
+    and regenerates every artifact. \\
+  Safety & All ML outputs labelled as decision support; the clinician
+    makes the final judgement. \\
+  \bottomrule
+\end{tabularx}
+\caption{Non-functional requirements}
+\label{tab:nfr}
+\end{table}
+
+\section{Data Flow Model}
+
+Figure~\ref{fig:dfd0} is the context-level (Level~0) data-flow diagram,
+and Figure~\ref{fig:dfd1} decomposes the system into its main processes
+and data stores.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=10mm]
+  \node[circle, draw=rcteal, fill=rcteal!8, thick, align=center,
+        font=\footnotesize\bfseries, minimum size=26mm] (sys) {0\\RecoverCare\\System};
+  \node[gbox, left=24mm of sys, minimum width=22mm] (pat) {Patient};
+  \node[gbox, right=24mm of sys, minimum width=22mm] (pro) {Healthcare\\professional};
+  \draw[arr] ([yshift=4mm]pat.east) -- node[lbl, above=1pt] {check-in, photo, login} ([yshift=4mm]sys.west|-pat.east);
+  \draw[arr] ([yshift=-4mm]sys.west|-pat.east) -- node[lbl, below=1pt] {trajectory, history} ([yshift=-4mm]pat.east);
+  \draw[arr] ([yshift=4mm]pro.west) -- node[lbl, above=1pt] {plans, settings, appts} ([yshift=4mm]sys.east|-pro.west);
+  \draw[arr] ([yshift=-4mm]sys.east|-pro.west) -- node[lbl, below=1pt] {status, alerts, analytics} ([yshift=-4mm]pro.west);
+\end{tikzpicture}
+\caption{Level-0 (context) data-flow diagram}
+\label{fig:dfd0}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  proc/.style={circle, draw=rcteal, fill=rcteal!8, align=center,
+               font=\scriptsize, minimum size=17mm, inner sep=1pt},
+  store/.style={draw=rcline, fill=rcgrey, font=\scriptsize, minimum height=6mm,
+                rectangle split, rectangle split horizontal,
+                rectangle split parts=2, rectangle split part align=left},
+  ext/.style={gbox, minimum width=19mm}]
+  \node[ext] (pat) at (0.6,0.4) {Patient};
+  \node[ext] (pro) at (13.0,0.4) {Healthcare\\professional};
+  \node[proc] (p1) at (6.25,2.5) {1.0\\Authenticate};
+  \node[proc] (p2) at (3.2,-1.9) {2.0\\Capture\\check-in};
+  \node[proc] (p3) at (6.25,-1.9) {3.0\\Engineer\\features};
+  \node[proc] (p4) at (9.3,-1.9) {4.0\\Classify\\trajectory};
+  \node[proc] (p5) at (9.3,0.4) {5.0\\Manage care\\records};
+  \node[store] (d1) at (6.25,4.1) {D1 \nodepart{two} users.json};
+  \node[store] (d3) at (6.25,0.4) {D3 \nodepart{two} care\_store.json};
+  \node[store] (d5) at (3.2,-3.9) {D5 \nodepart{two} uploads/};
+  \node[store] (d2) at (6.25,-3.9) {D2 \nodepart{two} patient\_history.json};
+  \node[store] (d4) at (13.0,-1.9) {D4 \nodepart{two} model artifacts};
+  \draw[arr] (pat) -- node[lbl, sloped, above] {credentials} (p1);
+  \draw[arr] (pro) -- node[lbl, sloped, above] {credentials} (p1);
+  \draw[darr] (p1) -- node[lbl, right] {user record} (d1);
+  \draw[arr] (pat) -- node[lbl, sloped, below] {answers, photo} (p2);
+  \draw[arr] (p2) -- node[lbl, right] {photo} (d5);
+  \draw[arr] (p2) -- node[lbl, above] {metrics} (p3);
+  \draw[darr] (p3) -- node[lbl, right] {history} (d2);
+  \draw[arr] (p3) -- node[lbl, above] {21 features} (p4);
+  \draw[arr] (d4) -- node[lbl, below=2pt] {model} (p4);
+  \draw[arr] (p4) -- node[lbl, right] {prediction} (p5);
+  \draw[darr] (p5) -- (d3);
+  \draw[darr] (pro) -- node[lbl, above=2pt, align=center] {plans,\\alerts} (p5);
+  \draw[arr] (p4.south) -- ++(0,-2.9) -| node[lbl, pos=0.25, above] {trajectory, confidence, fever flag} (pat.south);
+\end{tikzpicture}
+\caption{Level-1 data-flow diagram}
+\label{fig:dfd1}
+\end{figure}
+
+% ===== CHAPTER 3: METHODOLOGY & DESIGN =====
+
+\chapter{Methodology and Design}
+\label{ch:design}
+
+\section{Development Process}
+
+The team followed an \textbf{iterative and incremental} process
+\cite{sommerville2016,pressman2015}. Because the machine-learning
+component was the main technical risk, it was built first, and each later
+increment added a working, demonstrable slice on top of it:
+
+\begin{enumerate}
+  \item \textbf{Data and model.} Exploratory analysis of the synthetic
+    dataset, a baseline Random Forest, then hyper-parameter search
+    (\texttt{model/model.ipynb}).
+  \item \textbf{Model service.} A reproducible training script that
+    exports every artifact, and a FastAPI service that loads them and
+    exposes \texttt{POST /check-in}.
+  \item \textbf{Patient flow.} The four-step check-in wizard wired to the
+    live model, including image upload.
+  \item \textbf{Professional portal.} Dashboard, patients, recovery
+    intelligence, plan wizard, alerts, appointments, analytics, settings.
+  \item \textbf{Hardening.} bcrypt/JWT authentication, role-based routes,
+    environment-driven CORS and secrets, upload limits, specialty scoping
+    and seed data for demonstration.
+\end{enumerate}
+
+\section{System Architecture}
+
+\subsection{High-Level Design}
+
+RecoverCare is a layered client--server application
+(Figure~\ref{fig:arch}). The React single-page application never loads the
+model; it talks to a REST API \cite{fielding2000} implemented in FastAPI
+\cite{fastapi}. Inside the server, request handling, authentication,
+feature engineering and model inference are separate modules, and
+persistence is isolated behind small load/save helpers so that the JSON
+files used in development can later be replaced by a database.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=4mm]
+  % client layer
+  \node[tbox, minimum width=40mm, minimum height=19mm] (pp) {\textbf{Professional portal} (\texttt{/app})\\[1pt]
+     \scriptsize Dashboard $\cdot$ Patients $\cdot$ Intelligence\\
+     \scriptsize Plans $\cdot$ Alerts $\cdot$ Appointments\\
+     \scriptsize Analytics $\cdot$ Settings $\cdot$ Doctors};
+  \node[tbox, right=6mm of pp, minimum width=40mm, minimum height=19mm] (ptp) {\textbf{Patient portal} (\texttt{/patient})\\[1pt]
+     \scriptsize Dashboard $\cdot$ Check-in wizard\\
+     \scriptsize History $\cdot$ Appointments\\
+     \scriptsize Care-team messages};
+  \node[gbox, below=3mm of $(pp.south)!0.5!(ptp.south)$, minimum width=86mm] (ctx)
+     {\scriptsize AuthContext (session, JWT) \quad$\cdot$\quad CareContext (care data, scope filtering) \quad$\cdot$\quad \texttt{lib/*Api.js}};
+  \node[draw=rcteal, dashed, rounded corners, inner sep=2.5mm, fit=(pp)(ptp)(ctx),
+        label={[font=\scriptsize\bfseries, anchor=south west]north west:Browser: React 18 + Vite + Tailwind CSS}] (client) {};
+  % server
+  \node[bbox, below=17mm of ctx, minimum width=86mm] (api) {\textbf{FastAPI application} (\texttt{main.py})\\
+     \scriptsize auth $\cdot$ care $\cdot$ patients $\cdot$ check-in $\cdot$ uploads $\cdot$ settings $\cdot$ appointments $\cdot$ alerts $\cdot$ WebSocket};
+  \node[box, below=4mm of api.south west, anchor=north west, minimum width=26mm] (auth) {\texttt{auth.py}\\\scriptsize bcrypt + JWT};
+  \node[box, below=4mm of api.south, anchor=north, minimum width=26mm] (prep) {\texttt{preprocessing.py}\\\scriptsize features};
+  \node[box, below=4mm of api.south east, anchor=north east, minimum width=26mm] (inf) {\textbf{Inference}\\\scriptsize RF $\cdot$ scaler $\cdot$ OHE $\cdot$ LE};
+  \node[draw=rcblue, dashed, rounded corners, inner sep=2.5mm, fit=(api)(auth)(prep)(inf),
+        label={[font=\scriptsize\bfseries, anchor=south west]north west:Server: Python 3.11 + Uvicorn}] (server) {};
+  % storage
+  \node[gbox, below=8mm of prep, minimum width=86mm] (store)
+     {\scriptsize \texttt{users.json} \quad $\cdot$ \quad \texttt{care\_store.json} \quad $\cdot$ \quad \texttt{patient\_history.json} \quad $\cdot$ \quad \texttt{uploads/} \quad $\cdot$ \quad \texttt{artifacts/}};
+  \draw[darr] (client.south) -- node[lbl, right=2pt] {HTTPS / JSON \;(\texttt{/api/*} via Vite proxy) \;+\; WebSocket} (server.north);
+  \draw[darr] (server.south) -- (store.north);
+\end{tikzpicture}
+\caption{Layered system architecture}
+\label{fig:arch}
+\end{figure}
+
+Three design decisions shaped the architecture:
+
+\begin{itemize}
+  \item \textbf{Model behind an API.} Keeping the model on the server means
+    the browser never receives model files, the same contract can serve
+    a future mobile app, and the model can be retrained without
+    redeploying the front end.
+  \item \textbf{Artifacts loaded once.} FastAPI's \emph{lifespan} hook
+    loads the Random Forest, scaler, encoders and feature list at
+    start-up instead of per request.
+  \item \textbf{Centralised client state.} Two React contexts hold all
+    shared state: \texttt{AuthContext} for the session and
+    \texttt{CareContext} for patients, alerts and scope filtering. After
+    any mutation the app calls \texttt{refresh()}, so every page reflects
+    the same server state.
+\end{itemize}
+
+\subsection{Technical Stack}
+
+\begin{itemize}
+  \item \textbf{Framework/Language:} React~18 with React Router~6, built
+    with Vite~5 \cite{react,vite}; Python~3.11 with FastAPI~0.115 and
+    Uvicorn \cite{fastapi}.
+  \item \textbf{Database:} three JSON files for development persistence
+    (users, care store and per-patient metric history); PostgreSQL is the
+    planned production store.
+  \item \textbf{Tools:} Jupyter Notebook for EDA and model selection;
+    npm and pip for dependency management; FastAPI's generated OpenAPI
+    docs (\texttt{/docs}) for API exploration; pytest with FastAPI's
+    \texttt{TestClient} for automated tests.
+  \item \textbf{Libraries:} scikit-learn~1.5, pandas and NumPy
+    \cite{pedregosa2011}; Pydantic~2 for validation; \texttt{bcrypt} and
+    \texttt{python-jose} for security; Tailwind CSS, Recharts and
+    Lucide icons on the front end.
+\end{itemize}
+
+\section{Data Design}
+
+Figure~\ref{fig:erd} shows the logical data model. In the prototype the
+entities are stored as nested JSON, but each maps directly onto a
+relational table for the planned PostgreSQL migration.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  ent/.style={draw=rcline, fill=white, rectangle split, rectangle split parts=2,
+              font=\scriptsize, align=left, inner sep=2.5pt, text width=36mm,
+              rectangle split part fill={rcteal!12,white}},
+  rel/.style={draw=rcline, thick}]
+  \node[ent] (user) at (0,0) {\textbf{User}\nodepart{two}id (PK)\\role, name, email\\surgery\_type, is\_admin\\password\_hash\\created\_at};
+  \node[ent] (doc) at (5,0) {\textbf{Doctor}\nodepart{two}id (PK, = User.id)\\specialty, surgery\_type\\license\_number, phone};
+  \node[ent] (pat) at (5,-4.2) {\textbf{Patient}\nodepart{two}id (PK)\\doctor\_id (FK)\\name, age, recoveryType\\day, duration\\status, score\\medications, exercises};
+  \node[ent] (met) at (0,-4.2) {\textbf{DailyMetric}\nodepart{two}patient\_id (FK)\\recovery\_day, pain\\mobility, fatigue\\exercise\_adherence\\medication\_adherence\\sleep\_hours};
+  \node[ent] (pred) at (10,-4.2) {\textbf{Prediction}\nodepart{two}patient\_id (FK)\\trajectory, confidence\\probabilities\\fever\_alert\\metric\_deltas\\submitted\_at};
+  \node[ent] (alt) at (10,0) {\textbf{Alert}\nodepart{two}id (PK)\\patient\_id (FK)\\type, severity\\title, description};
+  \node[ent] (app) at (2.5,-8) {\textbf{Appointment}\nodepart{two}patient\_id (FK)\\date, time, purpose\\professional};
+  \node[ent] (note) at (7.5,-8) {\textbf{CareTeamNote}\nodepart{two}id (PK)\\patient\_id (FK)\\message, sender\\sender\_name\\created\_at};
+  \draw[rel] (user) -- node[lbl, above] {1 : 0..1} (doc);
+  \draw[rel] (doc) -- node[lbl, right] {1 : N} (pat);
+  \draw[rel] (pat) -- node[lbl, above] {1 : N} node[lbl, below] {(last 30)} (met);
+  \draw[rel] (pat) -- node[lbl, above] {1 : 0..1} node[lbl, below] {(latest)} (pred);
+  \draw[rel] (pat) -- node[lbl, above, sloped] {1 : N} (alt);
+  \draw[rel] (pat) -- node[lbl, left] {1 : N} (app);
+  \draw[rel] (pat) -- node[lbl, right] {1 : N} (note);
+\end{tikzpicture}
+\caption{Logical data model}
+\label{fig:erd}
+\end{figure}
+
+\section{Machine-Learning Pipeline}
+
+\subsection{Dataset}
+
+The model is trained on a synthetic dataset of \textbf{21{,}000 daily
+records} from \textbf{1{,}000 simulated patients}, each followed for 21
+post-operative days. The four procedures are perfectly balanced at 5{,}250
+records each, but the target is imbalanced: 12{,}453 \emph{On Track}
+(59.3\%), 5{,}607 \emph{Delayed} (26.7\%) and 2{,}940 \emph{Potentially
+Concerning} (14.0\%) records (Figure~\ref{fig:classdist}). The dataset has
+no missing values.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/class_distribution.pdf}
+\caption{Trajectory labels by surgery type in the training dataset}
+\label{fig:classdist}
+\end{figure}
+
+\subsection{Feature Engineering}
+
+A single day's pain score says little on its own; what matters clinically
+is whether it is getting better or worse. The feature set therefore
+combines seven \emph{state} features with ten \emph{temporal} features and
+a one-hot encoding of the procedure, for 21 inputs in total
+(Table~\ref{tab:features}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  \textbf{Group} & \textbf{Features} \\
+  \midrule
+  State (7) & \texttt{recovery\_day}, \texttt{pain} (0--10), \texttt{mobility}
+    (0--100), \texttt{exercise\_adherence}, \texttt{medication\_adherence}
+    (0/50/100), \texttt{sleep\_hours} (4--8), \texttt{fatigue} (0--10) \\
+  Change (5) & \texttt{<m>\_change} $= m_t - m_{t-1}$ for pain, mobility,
+    exercise adherence, sleep and fatigue \\
+  Trend (5) & \texttt{<m>\_trend\_3d} $= (m_t - m_{t-k})/k$ over the last
+    $k+1 \le 3$ observations \\
+  Procedure (4) & one-hot \texttt{surgery\_type\_*} for the four procedures \\
+  \bottomrule
+\end{tabularx}
+\caption{Model input features}
+\label{tab:features}
+\end{table}
+
+The check-in form collects human-friendly answers, so
+\texttt{preprocessing.py} maps them onto the model's numeric scale:
+medication \emph{Yes / Partially / No} becomes 100 / 50 / 0; exercises
+\emph{Completed / Partially / Not completed} likewise; sleep quality
+\emph{Very Poor} \ldots\ \emph{Very Good} becomes 4--8 hours; fatigue is
+$10 - \text{energy}$ unless the procedure template asks for it directly;
+and a mobility value given on a 0--10 scale is multiplied by 10. On a
+patient's first check-in there is no history, so every change and trend
+feature is set to zero. Listing~\ref{lst:trend} shows the trend
+computation.
+
+\begin{lstlisting}[language=Python, caption={Change and three-day trend features (\texttt{preprocessing.py})}, label={lst:trend}]
+previous = history[-1]
+recent = history[-2:] + [current]          # up to 3 observations
+for metric in TREND_METRICS:
+    features[f"{metric}_change"] = current[metric] - previous[metric]
+    first, last = recent[0][metric], recent[-1][metric]
+    features[f"{metric}_trend_3d"] = (last - first) / max(len(recent) - 1, 1)
+\end{lstlisting}
+
+\subsection{Model Selection and Training}
+
+The team chose a Random Forest \cite{breiman2001}: it captures non-linear
+interactions between metrics (for example, high pain matters more late in
+recovery than on day~2), handles mixed scaled and one-hot inputs, gives
+class probabilities for a confidence score, and exposes feature
+importances for interpretation.
+
+The data was split 60\,/\,20\,/\,20 into training (12{,}600), validation
+(4{,}200) and test (4{,}200) sets with a fixed seed. A default Random
+Forest reached 85.1\% validation accuracy but recalled only
+\textbf{57.5\%} of Potentially Concerning records---the class that matters
+most. The team then ran a grid search over 384 configurations with
+10-fold cross-validation, optimising \emph{macro recall} rather than
+accuracy, and including a class weight of 4 on the concerning class. The
+selected configuration (Table~\ref{tab:hparams}) reached a cross-validated
+macro recall of 0.818.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  \textbf{Hyper-parameter} & \textbf{Search space} & \textbf{Selected} \\
+  \midrule
+  \texttt{n\_estimators} & 10, 100, 200, 300 & 300 \\
+  \texttt{max\_depth} & 3, 5, 10, None & None \\
+  \texttt{min\_samples\_leaf} & 1, 2, 3 & 3 \\
+  \texttt{max\_features} & sqrt, log2 & sqrt \\
+  \texttt{bootstrap} & True, False & False \\
+  \texttt{class\_weight} & \{0:1, 1:1, 2:4\}, balanced & \{0:1, 1:1, 2:4\} \\
+  \bottomrule
+\end{tabular}
+\caption{Grid-search space and selected Random Forest configuration}
+\label{tab:hparams}
+\end{table}
+
+\texttt{train\_model.py} reproduces this model from scratch and exports
+five artifacts: the Random Forest, the \texttt{StandardScaler}, the
+\texttt{LabelEncoder}, the \texttt{OneHotEncoder} and
+\texttt{feature\_columns.json}. Saving the exact column order alongside
+the model is what keeps inference consistent with training: if a column
+were reordered, the model would silently read the wrong values.
+
+\section{Implementation Details}
+
+\subsection{Module 1: Check-in and Inference Service}
+
+The core of the system is \texttt{POST /check-in}. Figure~\ref{fig:seq}
+shows the full sequence from a patient pressing \emph{Submit} to the
+clinician's dashboard updating.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  ll/.style={draw=rcline, dashed},
+  hd/.style={gbox, minimum width=20mm, font=\scriptsize\bfseries},
+  msg/.style={arr, thin},
+  ret/.style={arr, thin, dashed},
+  mt/.style={font=\scriptsize, above, inner sep=1pt}]
+  \foreach \x/\n/\t in {0/ui/Check-in UI, 3.1/api/FastAPI, 6.2/pp/preprocessing, 9.3/ml/Model (RF), 12.2/st/JSON stores}{
+    \node[hd] (\n) at (\x,0) {\t};
+    \draw[ll] (\n.south) -- ++(0,-10.6);
+  }
+  \draw[msg] (0,-0.9) -- node[mt] {POST /check-in/upload (photo)} (3.1,-0.9);
+  \draw[ret] (3.1,-1.4) -- node[mt] {\{url\}} (0,-1.4);
+  \draw[msg] (0,-2.1) -- node[mt] {POST /check-in (answers, url)} (3.1,-2.1);
+  \draw[msg] (3.1,-2.8) -- node[mt, pos=0.75] {load patient \& history} (12.2,-2.8);
+  \draw[msg] (3.1,-3.5) -- node[mt] {map\_checkin\_to\_metrics()} (6.2,-3.5);
+  \draw[msg] (6.2,-4.1) -- ++(0.55,0) |- node[mt, pos=0.75, right, xshift=1pt, font=\scriptsize] {compute\_change\_and\_trend()} (6.2,-4.6);
+  \draw[ret] (6.2,-5.2) -- node[mt] {21-feature row} (3.1,-5.2);
+  \draw[msg] (3.1,-5.9) -- node[mt, pos=0.6] {scale; predict(); predict\_proba()} (9.3,-5.9);
+  \draw[ret] (9.3,-6.5) -- node[mt, pos=0.4] {class, probabilities} (3.1,-6.5);
+  \draw[msg] (3.1,-7.2) -- ++(0.55,0) |- node[mt, pos=0.75, right, xshift=1pt] {fever rule, status, score} (3.1,-7.7);
+  \draw[msg] (3.1,-8.4) -- node[mt, pos=0.75] {append metrics (keep 30); save prediction} (12.2,-8.4);
+  \draw[ret] (3.1,-9.1) -- node[mt] {trajectory, confidence, fever} (0,-9.1);
+  \draw[msg] (0,-9.9) -- node[mt] {GET /care (refresh)} (3.1,-9.9);
+  \draw[ret] (3.1,-10.4) -- node[mt] {updated patients} (0,-10.4);
+\end{tikzpicture}
+\caption{Sequence diagram for a daily check-in}
+\label{fig:seq}
+\end{figure}
+
+The handler validates the payload with Pydantic (pain, feeling and energy
+must lie in $[0, 10]$), builds the feature row, scales it, and asks the
+Random Forest for both the predicted class and the per-class
+probabilities. The maximum probability becomes the \emph{confidence},
+which is also stored as the patient's recovery score. The server then
+appends the day's metrics to the patient's history (keeping the latest
+30), stores a \texttt{latest\_prediction} record including per-metric
+deltas, updates a 14-point chart history and returns the response.
+Storing the deltas lets the Recovery Intelligence page show real anomaly
+signals: a pain increase of more than 1.5 points, or a drop of more than
+10 points in mobility or adherence, is highlighted, and the page shows
+``No anomaly detected'' otherwise.
+
+\subsection{Module 2: Patient Portal}
+
+The patient portal is deliberately simple. The dashboard shows the
+recovery day, today's medications and exercises, the next appointment and
+a 14-day progress chart. The check-in wizard (Figure~\ref{fig:checkin})
+asks one group of questions per step with sliders and single-tap buttons;
+step~3 is generated from the procedure's template, so a knee-replacement
+patient is asked about mobility, swelling and physiotherapy while an
+appendectomy patient is asked about the wound. On submission the patient
+sees the trajectory and confidence immediately, with a warning if their
+temperature indicates fever.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/checkin_1.jpg}
+  \caption{Step 1: general well-being}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/checkin_3.jpg}
+  \caption{Step 3: procedure-specific variables}
+\end{subfigure}
+
+\vspace{2mm}
+\begin{subfigure}[t]{0.48\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/checkin_result.jpg}
+  \caption{Result returned by the model}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/patient_history.jpg}
+  \caption{Recovery history}
+\end{subfigure}
+\caption{Patient portal: check-in wizard, result and history}
+\label{fig:checkin}
+\end{figure}
+
+\subsection{Module 3: Professional Portal}
+
+The professional portal (Figures~\ref{fig:prodash} and \ref{fig:intel})
+is organised around triage. The dashboard counts patients by status and
+lists every patient with their recovery day, status badge, score and the
+model's latest insight, so concerning patients stand out. From any row
+the clinician opens \emph{Recovery Intelligence}: patient details,
+editable medications, the care-team message thread, the trajectory
+classification with confidence, and the anomaly panel described above.
+The \emph{Create Recovery Plan} wizard walks through five steps and posts
+the plan to \texttt{POST /patients}; \emph{Analytics} adds per-patient
+longitudinal curves and cohort comparisons; \emph{Settings} holds the
+clinical thresholds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/pro_dashboard.jpg}
+\caption{Professional dashboard (administrator view, all specialties)}
+\label{fig:prodash}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/intelligence2.jpg}
+\caption{Recovery Intelligence: ML trajectory classification and anomaly detection}
+\label{fig:intel}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/create_plan.jpg}
+  \caption{Five-step recovery-plan wizard}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/alerts.jpg}
+  \caption{Alerts}
+\end{subfigure}
+
+\vspace{2mm}
+\begin{subfigure}[t]{0.49\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/analytics.jpg}
+  \caption{Analytics}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/settings.jpg}
+  \caption{Clinical thresholds and model settings}
+\end{subfigure}
+\caption{Other professional-portal screens}
+\label{fig:proscreens}
+\end{figure}
+
+\subsection{Module 4: Authentication and Access Control}
+
+Passwords are hashed with bcrypt \cite{provos1999}, which salts each hash
+and is deliberately slow to resist brute-force attacks; input is
+truncated to bcrypt's 72-byte limit. On login the server checks the
+password and that the account's role matches the tab the user signed in
+from, then issues an HS256 JSON Web Token \cite{rfc7519} carrying the user
+ID, role, surgery type, admin flag and an 8-hour expiry. The token is kept
+in \texttt{sessionStorage} (or \texttt{localStorage} with ``Remember me'')
+and sent as a Bearer header. On the client, \texttt{ProtectedRoute} waits
+for the session to load, sends anonymous users to \texttt{/login} and
+sends users to their own portal if they open the other one. On the
+server, \texttt{/auth/me}, adding a clinician (administrator only) and
+care-team messaging verify the token; the WebSocket additionally checks
+that the user is the patient or an assigned clinician. Specialty
+clinicians see only their surgical field, and the administrator sees and
+can filter all fields.
+
+\subsection{Module 5: Supporting Services}
+
+\begin{itemize}
+  \item \textbf{Uploads.} Only \texttt{image/*} content types are accepted,
+    files over 10\,MiB are rejected with HTTP~413, each file gets a
+    random UUID name, and retrieval checks that the resolved path lies
+    inside the uploads directory, which blocks path traversal.
+  \item \textbf{Appointments, medications and alerts.} Endpoints to
+    schedule appointments, replace a medication schedule and dismiss
+    alerts, each persisted to the care store.
+  \item \textbf{Live messaging.} A \texttt{ConnectionManager} keeps open
+    WebSocket connections per patient and pushes each new care-team note
+    to every listener on that conversation.
+  \item \textbf{Configuration.} \texttt{SECRET\_KEY}, token lifetime and
+    allowed CORS origins come from environment variables.
+\end{itemize}
+
+% ===== CHAPTER 4: RESULTS & EVALUATION =====
+
+\chapter{Results and Evaluation}
+\label{ch:results}
+
+\section{Testing Methodology}
+
+\begin{itemize}
+  \item \textbf{Unit Testing:} pytest tests for the preprocessing layer:
+    answer-to-metric mappings, mobility rescaling, zero trends on the
+    first check-in, change and three-day trend arithmetic, the fever
+    boundary, and feature-row ordering with an unknown procedure.
+  \item \textbf{Integration Testing:} API tests through FastAPI's
+    \texttt{TestClient} against a scratch copy of the data stores, covering
+    authentication, validation, patient creation, the end-to-end
+    check-in, uploads, settings and administrator-only actions.
+  \item \textbf{Performance Testing:} timing of the check-in endpoint
+    (validation, feature engineering, inference and persistence) and of
+    the care-data endpoint, over 60 sequential requests each.
+  \item \textbf{Model Evaluation:} the trained artifact scored on the
+    held-out test set, compared with two baselines, and re-checked with a
+    patient-grouped split.
+  \item \textbf{User Testing:} manual walkthroughs of both portals with
+    the seeded accounts (one administrator, four specialty doctors and
+    patients across all four procedures), including the full check-in
+    flow shown in Figure~\ref{fig:checkin}.
+\end{itemize}
+
+\section{Test Results}
+
+Table~\ref{tab:tests} lists the automated test cases. Nineteen of 21 pass.
+The two failures are intentional \emph{defect-revealing} tests: they
+specify behaviour the system should have, and they document two real
+defects found during testing.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+  \toprule
+  \textbf{ID} & \textbf{Test case and expected result} & \textbf{Result} \\
+  \midrule
+  U01 & Medication/exercise/sleep/energy answers map to 50/100/7/3 & Pass \\
+  U02 & Mobility 7 (0--10 scale) becomes 70; 65 stays 65 & Pass \\
+  U03 & First check-in: all change and trend features are 0 & Pass \\
+  U04 & Pain 6$\to$5$\to$3 gives change $-2$ and trend $-1.5$ & Pass \\
+  U05 & Fever: 38.0\,\textdegree C false, 38.1\,\textdegree C true, missing false & Pass \\
+  U06 & Feature row matches saved column order; unknown procedure falls back to Knee Replacement & Pass \\
+  A01 & \texttt{GET /health} returns \texttt{\{"status": "ok"\}} & Pass \\
+  A02 & Register, log in, \texttt{/auth/me} returns user without password hash & Pass \\
+  A03 & Duplicate e-mail registration returns 409 & Pass \\
+  A04 & Wrong password and wrong role tab both return 401 & Pass \\
+  A05 & Tampered JWT returns 401 & Pass \\
+  A06 & Created patient is retrievable with the right procedure & Pass \\
+  A07 & Age 200 and pain 11 are rejected with 422 & Pass \\
+  A08 & Two check-ins: valid label, probabilities sum to 1, fever flagged, \texttt{pain\_change} $=-1$, history length 2 & Pass \\
+  A09 & Check-in for unknown patient returns 404 & Pass \\
+  A10 & Image upload accepted and retrievable; text file 400; 10\,MiB+1 byte 413 & Pass \\
+  A11 & Path-traversal request for \texttt{../users.json} returns 404 & Pass \\
+  A12 & Settings round-trip; fever threshold 50\,\textdegree C rejected (422) & Pass \\
+  A13 & Non-admin creating a clinician gets 403 & Pass \\
+  \midrule
+  D01 & Model label ``Potentially Concerning'' sets patient status to \texttt{concerning} & \textbf{Fail} \\
+  D02 & \texttt{GET /care} without a token returns 401 & \textbf{Fail} \\
+  \bottomrule
+\end{tabularx}
+\caption{Automated test cases (19 passed, 2 failed)}
+\label{tab:tests}
+\end{table}
+
+\paragraph{Defect D01 --- status mapping.} The check-in handler maps model
+labels to dashboard statuses with a dictionary that contains
+\texttt{"Concerning"} but not the label the model actually produces,
+\texttt{"Potentially Concerning"}, and defaults to \texttt{on-track}. A
+patient the model flags as concerning is therefore shown as \emph{On
+Track} on the dashboard. This is the most important fix before any
+further demonstration; it is a one-line change to the mapping.
+
+\paragraph{Defect D02 --- server-side authorisation.} Most clinical
+endpoints (care data, patients, check-ins, settings, appointments,
+alerts) do not require a token. The front end hides these routes from the
+wrong roles, but the API itself does not enforce it, which corresponds to
+\emph{Broken Access Control}, the top OWASP risk \cite{owasp2021}.
+
+\section{Model Performance}
+
+The deployed artifact was scored on the 4{,}200-record test set, which was
+not used for training or model selection (Table~\ref{tab:classrep},
+Figure~\ref{fig:cm}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  \textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support} \\
+  \midrule
+  Delayed & 0.813 & 0.743 & 0.776 & 1{,}142 \\
+  On Track & 0.921 & 0.957 & 0.939 & 2{,}447 \\
+  Potentially Concerning & 0.732 & 0.737 & 0.734 & 611 \\
+  \midrule
+  Macro average & 0.822 & 0.812 & 0.816 & 4{,}200 \\
+  Weighted average & 0.864 & 0.867 & 0.865 & 4{,}200 \\
+  \bottomrule
+\end{tabular}
+
+\vspace{1mm}
+{\small Accuracy $= 0.867$ \qquad Macro one-vs-rest ROC-AUC $= 0.964$}
+\caption{Test-set classification report for the deployed Random Forest}
+\label{tab:classrep}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/confusion_matrix.pdf}
+\caption{Test-set confusion matrix (row-normalised percentages in brackets)}
+\label{fig:cm}
+\end{figure}
+
+The model meets the macro-F1 target ($0.816 \ge 0.80$) and the
+concerning-class recall target ($0.737 \ge 0.70$). Most errors are between
+neighbouring classes: Delayed records predicted as On Track (13.4\%) or as
+Potentially Concerning (12.3\%), and concerning records predicted as
+Delayed (18.7\%). Only 7.7\% of concerning records are predicted as On
+Track, which is the costliest error for an early-warning system.
+
+\paragraph{Feature importance.} Figure~\ref{fig:imp} shows that mobility,
+medication adherence, fatigue, exercise adherence and recovery day
+dominate. The ten temporal features together account for 23.1\% of total
+importance, led by the three-day mobility trend, which supports the
+decision to engineer them. The procedure type contributes only 4.2\%.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/feature_importance.pdf}
+\caption{Top 12 Random Forest feature importances}
+\label{fig:imp}
+\end{figure}
+
+\paragraph{Comparison with baselines and leakage check.}
+Table~\ref{tab:baselines} compares the model with two baselines trained on
+the same split and class weights. Because each simulated patient
+contributes 21 rows, a random row split can place days of the same
+patient in both training and test sets, a known form of leakage
+\cite{kaufman2012}. We therefore retrained the same configuration with a
+split grouped by patient (800 training, 200 test patients).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+  \toprule
+  \textbf{Model / split} & \textbf{Acc.} & \textbf{Macro-F1} & \textbf{Conc.\ recall} \\
+  \midrule
+  RF, default (validation) & 0.851 & -- & 0.575 \\
+  Decision Tree, weighted (test) & 0.810 & 0.751 & 0.707 \\
+  \textbf{RF, tuned, deployed (test)} & \textbf{0.867} & \textbf{0.816} & \textbf{0.737} \\
+  RF, tuned, patient-grouped (test) & 0.880 & 0.827 & 0.729 \\
+  Logistic Regression, weighted (test) & 0.891 & 0.843 & 0.903 \\
+  \bottomrule
+\end{tabular}
+\caption{Model comparison}
+\label{tab:baselines}
+\end{table}
+
+Two results stand out. First, the patient-grouped split gives almost the
+same scores as the row split, so leakage between days of the same
+patient is not inflating the reported performance. Second, a simple
+class-weighted logistic regression outperforms the tuned Random Forest on
+this dataset, especially on concerning-class recall (0.903 versus 0.737).
+The likely reason is that the synthetic labels were generated from
+close-to-linear rules on the same metrics, which a linear model fits
+directly. This does not mean logistic regression would win on real
+clinical data, but it does mean the model choice should be re-evaluated
+against several candidates, using recall-oriented metrics such as
+precision--recall curves \cite{saito2015}, before deployment.
+
+\section{System Performance}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+  \toprule
+  \textbf{Metric} & \textbf{Target} & \textbf{Achieved} \\
+  \midrule
+  \texttt{POST /check-in}, median (end-to-end, incl.\ inference \& file I/O) & $< 200$\,ms & 21.5\,ms \\
+  \texttt{POST /check-in}, 95th percentile & $< 200$\,ms & 28.0\,ms \\
+  Model inference, single record (scale + predict + probabilities) & -- & 8.9\,ms \\
+  \texttt{GET /care}, median / 95th percentile & -- & 3.9 / 6.0\,ms \\
+  Test macro-F1 & $\ge 0.80$ & 0.816 \\
+  Test recall, Potentially Concerning & $\ge 0.70$ & 0.737 \\
+  Automated tests passing & all & 19 / 21 \\
+  \bottomrule
+\end{tabular}
+\caption{Performance results summary}
+\label{tab:performance}
+\end{table}
+
+Timings were measured in-process on a 2-vCPU Linux container with 60
+sequential requests against the seeded data store, so they exclude
+network latency. The rolling-history limit was confirmed: after 60
+check-ins the patient's stored history held exactly 30 entries.
+
+\section{Analysis}
+
+\begin{itemize}
+  \item \textbf{Objectives met.} Structured capture (O1), the clinical
+    portal (O3), the layered architecture (O4) and response time (O5) are
+    met. The classifier meets both numerical targets (O2).
+  \item \textbf{Where the work went further.} The professional side grew
+    beyond the original plan: specialty-scoped and administrator views,
+    an analytics module, live care-team messaging over WebSockets, and
+    clinician-editable medication schedules.
+  \item \textbf{Challenges.} (i) The default model missed 42\% of
+    concerning cases; recall-oriented grid search with class weighting
+    raised concerning recall from 0.575 to 0.719 on validation and 0.737
+    on test. (ii) Training and inference had to produce identical feature
+    vectors; this was solved by exporting the encoder, scaler and column
+    order with the model. (iii) Patient answers are categorical while
+    the model expects numbers; explicit mapping tables in
+    \texttt{preprocessing.py} keep this conversion transparent and
+    testable.
+  \item \textbf{Shortfalls.} Testing exposed the status-mapping defect
+    (D01) and the missing server-side authorisation (D02). Clinical
+    thresholds are stored but not applied to inference, and alerts are
+    not generated automatically. The project README also describes an
+    older version of the model (about 50{,}000 records and four labels);
+    the code and artifacts use 21{,}000 records and three labels, and the
+    documentation should be updated to match.
+\end{itemize}
+
+% ===== CHAPTER 5: CONCLUSION =====
+
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+\section{Summary of Work}
+
+RecoverCare is a working full-stack prototype that connects a patient's
+daily recovery report to a machine-learning assessment and puts that
+assessment in front of a clinician. Patients complete a four-step,
+procedure-aware check-in; the FastAPI back end turns the answers into 21
+state and trend features and classifies the trajectory with a tuned
+Random Forest in about 20\,ms; and the professional portal presents status,
+confidence, anomaly signals, history, alerts, appointments and analytics,
+scoped to each clinician's specialty. On held-out data the model reaches
+86.7\% accuracy, a macro-F1 of 0.816 and 73.7\% recall on the concerning
+class, meeting the targets set at the start.
+
+\section{Key Findings}
+
+\begin{itemize}
+  \item \textbf{Finding 1:} Optimising for the right metric mattered more
+    than the algorithm's defaults. Switching the grid search to macro
+    recall and weighting the concerning class raised concerning-class
+    recall from 0.575 to above 0.71.
+  \item \textbf{Finding 2:} Temporal features carry real signal: the ten
+    change and trend features account for almost a quarter of the
+    model's importance, with the three-day mobility trend the strongest
+    of them.
+  \item \textbf{Finding 3:} On this synthetic dataset a class-weighted
+    logistic regression beats the tuned Random Forest (macro-F1 0.843,
+    concerning recall 0.903), and a patient-grouped split shows no
+    leakage effect. Model choice should be revisited, and validated on
+    real data.
+  \item \textbf{Finding 4:} Automated testing found two defects that
+    manual demonstration had missed: concerning predictions displayed as
+    on track, and clinical endpoints that are open without a token.
+\end{itemize}
+
+\section{Future Work and Recommendations}
+
+\begin{enumerate}
+  \item \textbf{Fix the two defects.} Map ``Potentially Concerning'' to the
+    \texttt{concerning} status, and protect every clinical endpoint with
+    the existing \texttt{get\_current\_user} dependency plus role and
+    ownership checks (a patient may only submit and read their own data);
+    remove the hard-coded development secret.
+  \item \textbf{Close the alerting loop.} Generate alerts from the model
+    output and the stored thresholds (fever, pain spike, mobility drop,
+    low confidence), and deliver them by e-mail or SMS.
+  \item \textbf{Strengthen the model.} Compare logistic regression,
+    gradient boosting and the Random Forest with patient-grouped
+    cross-validation; report precision--recall curves and calibration;
+    choose the decision threshold for the concerning class with
+    clinicians; add per-prediction explanations.
+  \item \textbf{Production persistence.} Move from JSON files to PostgreSQL
+    (users, patients, plans, check-ins, predictions, alerts,
+    appointments, settings) with migrations, and store images in private
+    object storage with signed URLs.
+  \item \textbf{Quality pipeline.} Keep the pytest suite in the repository,
+    add front-end and end-to-end tests, and run all of them in continuous
+    integration.
+  \item \textbf{Real-world readiness.} Validate on governed clinical data,
+    add audit logs, encryption at rest and data-retention controls, and
+    review against applicable health-data regulations before any pilot.
+\end{enumerate}
+
+\section{Final Remarks}
+
+Building RecoverCare taught the team that the hard parts of an ML-backed
+product are often outside the model: making training and inference agree
+exactly, choosing a metric that reflects the cost of a missed concerning
+case, and making sure security is enforced on the server rather than only
+in the interface. Writing tests that encode the intended behaviour---and
+letting two of them fail honestly---turned out to be the most useful
+review of the whole system. With the defects fixed and alerting
+completed, RecoverCare provides a solid base for studying how structured
+daily check-ins can help clinicians notice a struggling recovery sooner.
+
+% ===== BIBLIOGRAPHY =====
+
+% Print bibliography with heading in TOC
+\printbibliography[heading=bibintoc]
+
+\end{document}

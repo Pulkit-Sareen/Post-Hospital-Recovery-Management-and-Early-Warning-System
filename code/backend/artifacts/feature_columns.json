@@ -1,0 +1,23 @@
+[
+  "recovery_day",
+  "pain",
+  "mobility",
+  "exercise_adherence",
+  "sleep_hours",
+  "fatigue",
+  "medication_adherence",
+  "pain_change",
+  "pain_trend_3d",
+  "mobility_change",
+  "mobility_trend_3d",
+  "exercise_adherence_change",
+  "exercise_adherence_trend_3d",
+  "sleep_hours_change",
+  "sleep_hours_trend_3d",
+  "fatigue_change",
+  "fatigue_trend_3d",
+  "surgery_type_Appendectomy",
+  "surgery_type_C-Section",
+  "surgery_type_CABG",
+  "surgery_type_Knee Replacement"
+]

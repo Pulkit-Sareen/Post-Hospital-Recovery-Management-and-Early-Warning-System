@@ -1,0 +1,402 @@
+{
+  "pat_liam": [
+    {
+      "recovery_day": 3.0,
+      "pain": 2.0,
+      "mobility": 70.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 4.0,
+      "pain": 2.0,
+      "mobility": 75.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_olivia": [
+    {
+      "recovery_day": 6.0,
+      "pain": 5.0,
+      "mobility": 45.0,
+      "exercise_adherence": 75.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 7.0,
+      "pain": 5.0,
+      "mobility": 50.0,
+      "exercise_adherence": 75.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_ethan": [
+    {
+      "recovery_day": 1.0,
+      "pain": 8.0,
+      "mobility": 35.0,
+      "exercise_adherence": 50.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 2.0,
+      "pain": 7.0,
+      "mobility": 35.0,
+      "exercise_adherence": 50.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_appendectomy_4": [
+    {
+      "recovery_day": 12.0,
+      "pain": 2.0,
+      "mobility": 71.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 13.0,
+      "pain": 2.0,
+      "mobility": 76.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_appendectomy_5": [
+    {
+      "recovery_day": 13.0,
+      "pain": 5.0,
+      "mobility": 50.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 14.0,
+      "pain": 5.0,
+      "mobility": 55.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_sophia": [
+    {
+      "recovery_day": 10.0,
+      "pain": 2.0,
+      "mobility": 75.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 11.0,
+      "pain": 2.0,
+      "mobility": 80.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_emily": [
+    {
+      "recovery_day": 4.0,
+      "pain": 3.0,
+      "mobility": 65.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 5.0,
+      "pain": 3.0,
+      "mobility": 70.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_maya": [
+    {
+      "recovery_day": 12.0,
+      "pain": 5.0,
+      "mobility": 50.0,
+      "exercise_adherence": 60.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 13.0,
+      "pain": 5.0,
+      "mobility": 55.0,
+      "exercise_adherence": 60.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_csection_4": [
+    {
+      "recovery_day": 12.0,
+      "pain": 2.0,
+      "mobility": 71.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 13.0,
+      "pain": 2.0,
+      "mobility": 76.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_csection_5": [
+    {
+      "recovery_day": 13.0,
+      "pain": 5.0,
+      "mobility": 50.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 14.0,
+      "pain": 5.0,
+      "mobility": 55.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_robert": [
+    {
+      "recovery_day": 19.0,
+      "pain": 2.0,
+      "mobility": 63.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 20.0,
+      "pain": 2.0,
+      "mobility": 68.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_james": [
+    {
+      "recovery_day": 10.0,
+      "pain": 7.0,
+      "mobility": 42.0,
+      "exercise_adherence": 60.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 11.0,
+      "pain": 6.0,
+      "mobility": 42.0,
+      "exercise_adherence": 60.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_david": [
+    {
+      "recovery_day": 33.0,
+      "pain": 1.0,
+      "mobility": 73.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 34.0,
+      "pain": 1.0,
+      "mobility": 78.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_cabg_4": [
+    {
+      "recovery_day": 12.0,
+      "pain": 2.0,
+      "mobility": 71.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 13.0,
+      "pain": 2.0,
+      "mobility": 76.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_cabg_5": [
+    {
+      "recovery_day": 13.0,
+      "pain": 5.0,
+      "mobility": 50.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 14.0,
+      "pain": 5.0,
+      "mobility": 55.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_shivam": [
+    {
+      "recovery_day": 12.0,
+      "pain": 2.0,
+      "mobility": 70.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 13.0,
+      "pain": 2.0,
+      "mobility": 75.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_emma": [
+    {
+      "recovery_day": 16.0,
+      "pain": 5.0,
+      "mobility": 47.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 17.0,
+      "pain": 5.0,
+      "mobility": 52.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_lucas": [
+    {
+      "recovery_day": 5.0,
+      "pain": 3.0,
+      "mobility": 60.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 6.0,
+      "pain": 3.0,
+      "mobility": 65.0,
+      "exercise_adherence": 100.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_kneereplacement_4": [
+    {
+      "recovery_day": 12.0,
+      "pain": 2.0,
+      "mobility": 71.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 13.0,
+      "pain": 2.0,
+      "mobility": 76.0,
+      "exercise_adherence": 95.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ],
+  "pat_kneereplacement_5": [
+    {
+      "recovery_day": 13.0,
+      "pain": 5.0,
+      "mobility": 50.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    },
+    {
+      "recovery_day": 14.0,
+      "pain": 5.0,
+      "mobility": 55.0,
+      "exercise_adherence": 70.0,
+      "sleep_hours": 7.0,
+      "fatigue": 4.0,
+      "medication_adherence": 100.0
+    }
+  ]
+}

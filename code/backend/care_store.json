@@ -1,0 +1,3171 @@
+{
+  "doctor": {
+    "id": "admin_director",
+    "name": "Dr. Arthur Pendelton",
+    "email": "admin@recovercare.local",
+    "specialty": "Chief Medical Officer (CMO)",
+    "surgery_type": "All",
+    "is_admin": true
+  },
+  "doctors": [
+    {
+      "id": "admin_director",
+      "name": "Dr. Arthur Pendelton",
+      "email": "admin@recovercare.local",
+      "specialty": "Chief Medical Officer (CMO)",
+      "surgery_type": "All",
+      "is_admin": true
+    },
+    {
+      "id": "doc_appendectomy",
+      "name": "Dr. Sarah Jenkins",
+      "email": "dr.jenkins@recovercare.local",
+      "specialty": "General Surgery",
+      "surgery_type": "Appendectomy",
+      "is_admin": false
+    },
+    {
+      "id": "doc_csection",
+      "name": "Dr. Elena Rostova",
+      "email": "dr.rostova@recovercare.local",
+      "specialty": "Obstetrics & Gynecology",
+      "surgery_type": "C-Section",
+      "is_admin": false
+    },
+    {
+      "id": "doc_cabg",
+      "name": "Dr. Marcus Vance",
+      "email": "dr.vance@recovercare.local",
+      "specialty": "Cardiothoracic Surgery",
+      "surgery_type": "CABG",
+      "is_admin": false
+    },
+    {
+      "id": "doc_kneereplacement",
+      "name": "Dr. Daksh Patel",
+      "email": "dr.patel@recovercare.local",
+      "specialty": "Orthopedic Surgery",
+      "surgery_type": "Knee Replacement",
+      "is_admin": false
+    }
+  ],
+  "patients": [
+    {
+      "id": "pat_liam",
+      "doctor_id": "doc_appendectomy",
+      "name": "Liam Miller",
+      "age": 24,
+      "email": "liam.miller@patient.local",
+      "address": "139 Meadow Court, Springfield",
+      "phone": "+1 (555) 139-1839",
+      "blood_group": "A-",
+      "allergies": "No known allergies",
+      "recoveryType": "Appendectomy",
+      "day": 5,
+      "duration": 21,
+      "status": "on-track",
+      "score": 88,
+      "lastCheckIn": "Today",
+      "mlInsight": "Normal trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Ibuprofen 400mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "12:00 PM",
+          "status": "Taken"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Light hallway walking",
+          "detail": "10 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Deep breathing",
+          "detail": "3 x 5 reps",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 20, 2026",
+        "time": "10:00 AM",
+        "professional": "Dr. Sarah Jenkins",
+        "purpose": "Post-op abdominal incision follow-up"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 76,
+          "pain": 4,
+          "mobility": 65
+        },
+        {
+          "day": "Day 2",
+          "score": 79,
+          "pain": 4,
+          "mobility": 68
+        },
+        {
+          "day": "Day 3",
+          "score": 82,
+          "pain": 3,
+          "mobility": 70
+        },
+        {
+          "day": "Day 4",
+          "score": 85,
+          "pain": 2,
+          "mobility": 73
+        },
+        {
+          "day": "Day 5",
+          "score": 88,
+          "pain": 2,
+          "mobility": 75
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Normal",
+        "confidence": 0.88,
+        "probabilities": {
+          "Normal": 0.85,
+          "On Track": 0.12,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 75.0,
+          "exercise_adherence": 100.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": [
+        {
+          "id": "note_def094558663",
+          "message": "h",
+          "created_at": "2026-11-27T11:53:07.351051+00:00"
+        }
+      ]
+    },
+    {
+      "id": "pat_olivia",
+      "doctor_id": "doc_appendectomy",
+      "name": "Olivia Davis",
+      "age": 31,
+      "email": "olivia.davis@patient.local",
+      "address": "364 Lakeview Road, Springfield",
+      "phone": "+1 (555) 364-2064",
+      "blood_group": "B+",
+      "allergies": "Latex",
+      "recoveryType": "Appendectomy",
+      "day": 8,
+      "duration": 21,
+      "status": "delayed",
+      "score": 62,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Ibuprofen 600mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Ondansetron 4mg",
+          "time": "2:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Gentle core pacing",
+          "detail": "5 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Short walks",
+          "detail": "10 minutes",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 16, 2026",
+        "time": "2:30 PM",
+        "professional": "Dr. Sarah Jenkins",
+        "purpose": "Wound check & pain medication adjustment"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 49,
+          "pain": 7,
+          "mobility": 40
+        },
+        {
+          "day": "Day 2",
+          "score": 51,
+          "pain": 7,
+          "mobility": 41
+        },
+        {
+          "day": "Day 3",
+          "score": 53,
+          "pain": 7,
+          "mobility": 42
+        },
+        {
+          "day": "Day 4",
+          "score": 54,
+          "pain": 6,
+          "mobility": 44
+        },
+        {
+          "day": "Day 5",
+          "score": 56,
+          "pain": 6,
+          "mobility": 46
+        },
+        {
+          "day": "Day 6",
+          "score": 58,
+          "pain": 6,
+          "mobility": 47
+        },
+        {
+          "day": "Day 7",
+          "score": 60,
+          "pain": 5,
+          "mobility": 48
+        },
+        {
+          "day": "Day 8",
+          "score": 62,
+          "pain": 5,
+          "mobility": 50
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.62,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 50.0,
+          "exercise_adherence": 75.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_ethan",
+      "doctor_id": "doc_appendectomy",
+      "name": "Ethan Wilson",
+      "age": 45,
+      "email": "ethan.wilson@patient.local",
+      "address": "248 Maple Avenue, Springfield",
+      "phone": "+1 (555) 248-1948",
+      "blood_group": "O+",
+      "allergies": "No known allergies",
+      "recoveryType": "Appendectomy",
+      "day": 3,
+      "duration": 21,
+      "status": "concerning",
+      "score": 41,
+      "lastCheckIn": "Today",
+      "mlInsight": "Concerning trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 1000mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Cephalexin 500mg",
+          "time": "12:00 PM",
+          "status": "Taken"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Breathing spirometer",
+          "detail": "10 breaths/hr",
+          "status": "Pending"
+        },
+        {
+          "name": "Bed mobility",
+          "detail": "As tolerated",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 14, 2026",
+        "time": "9:00 AM",
+        "professional": "Dr. Sarah Jenkins",
+        "purpose": "Urgent wound evaluation \u2014 elevated temperature"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 31,
+          "pain": 9,
+          "mobility": 27
+        },
+        {
+          "day": "Day 2",
+          "score": 36,
+          "pain": 8,
+          "mobility": 31
+        },
+        {
+          "day": "Day 3",
+          "score": 41,
+          "pain": 7,
+          "mobility": 35
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Concerning",
+        "confidence": 0.81,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.08,
+          "Concerning": 0.81
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": true,
+        "metric_deltas": {
+          "pain": 2.0,
+          "mobility": -15.0,
+          "exercise_adherence": -30.0,
+          "fatigue": 2.5,
+          "medication_adherence": -25.0
+        },
+        "current_metrics": {
+          "pain": 7.0,
+          "mobility": 35.0,
+          "exercise_adherence": 50.0,
+          "sleep_hours": 7.0,
+          "fatigue": 7.5,
+          "medication_adherence": 60.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_appendectomy_4",
+      "doctor_id": "doc_appendectomy",
+      "name": "Nora Brooks",
+      "age": 38,
+      "email": "nora.brooks@patient.local",
+      "address": "356 Lakeview Road, Springfield",
+      "phone": "+1 (555) 356-2856",
+      "blood_group": "B+",
+      "allergies": "Latex",
+      "recoveryType": "Appendectomy",
+      "day": 14,
+      "duration": 21,
+      "status": "on-track",
+      "score": 86,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Ibuprofen 400mg",
+          "time": "2:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Short outdoor walk",
+          "detail": "15 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Deep breathing",
+          "detail": "3 x 10 breaths",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 18, 2026",
+        "time": "2:00 PM",
+        "professional": "Dr. Sarah Jenkins",
+        "purpose": "Post-operative abdominal recovery review"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 72,
+          "pain": 4,
+          "mobility": 65
+        },
+        {
+          "day": "Day 2",
+          "score": 73,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 3",
+          "score": 74,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 4",
+          "score": 75,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 5",
+          "score": 76,
+          "pain": 4,
+          "mobility": 68
+        },
+        {
+          "day": "Day 6",
+          "score": 77,
+          "pain": 3,
+          "mobility": 69
+        },
+        {
+          "day": "Day 7",
+          "score": 78,
+          "pain": 3,
+          "mobility": 70
+        },
+        {
+          "day": "Day 8",
+          "score": 80,
+          "pain": 3,
+          "mobility": 71
+        },
+        {
+          "day": "Day 9",
+          "score": 81,
+          "pain": 3,
+          "mobility": 72
+        },
+        {
+          "day": "Day 10",
+          "score": 82,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 11",
+          "score": 83,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 12",
+          "score": 84,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 13",
+          "score": 85,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 14",
+          "score": 86,
+          "pain": 2,
+          "mobility": 76
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.86,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 76.0,
+          "exercise_adherence": 95.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_appendectomy_5",
+      "doctor_id": "doc_appendectomy",
+      "name": "Daniel Kim",
+      "age": 29,
+      "email": "daniel.kim@patient.local",
+      "address": "357 Willow Street, Springfield",
+      "phone": "+1 (555) 357-2857",
+      "blood_group": "AB+",
+      "allergies": "Sulfonamide antibiotics",
+      "recoveryType": "Appendectomy",
+      "day": 15,
+      "duration": 21,
+      "status": "delayed",
+      "score": 66,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Ibuprofen 400mg",
+          "time": "2:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Short outdoor walk",
+          "detail": "15 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Deep breathing",
+          "detail": "3 x 10 breaths",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 12, 2026",
+        "time": "10:15 AM",
+        "professional": "Dr. Sarah Jenkins",
+        "purpose": "Post-operative abdominal recovery review"
+      },
+      "history": [
+        {
+          "day": "Day 2",
+          "score": 53,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 3",
+          "score": 54,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 4",
+          "score": 55,
+          "pain": 7,
+          "mobility": 46
+        },
+        {
+          "day": "Day 5",
+          "score": 56,
+          "pain": 7,
+          "mobility": 47
+        },
+        {
+          "day": "Day 6",
+          "score": 57,
+          "pain": 6,
+          "mobility": 48
+        },
+        {
+          "day": "Day 7",
+          "score": 58,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 8",
+          "score": 59,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 9",
+          "score": 60,
+          "pain": 6,
+          "mobility": 50
+        },
+        {
+          "day": "Day 10",
+          "score": 61,
+          "pain": 6,
+          "mobility": 51
+        },
+        {
+          "day": "Day 11",
+          "score": 62,
+          "pain": 6,
+          "mobility": 52
+        },
+        {
+          "day": "Day 12",
+          "score": 63,
+          "pain": 6,
+          "mobility": 53
+        },
+        {
+          "day": "Day 13",
+          "score": 64,
+          "pain": 5,
+          "mobility": 53
+        },
+        {
+          "day": "Day 14",
+          "score": 65,
+          "pain": 5,
+          "mobility": 54
+        },
+        {
+          "day": "Day 15",
+          "score": 66,
+          "pain": 5,
+          "mobility": 55
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.71,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 55.0,
+          "exercise_adherence": 70.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_sophia",
+      "doctor_id": "doc_csection",
+      "name": "Sophia Martinez",
+      "age": 28,
+      "email": "sophia.martinez@patient.local",
+      "address": "364 Lakeview Road, Springfield",
+      "phone": "+1 (555) 364-2064",
+      "blood_group": "B+",
+      "allergies": "Latex",
+      "recoveryType": "C-Section",
+      "day": 12,
+      "duration": 42,
+      "status": "on-track",
+      "score": 91,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Prenatal Multivitamin",
+          "time": "9:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Ibuprofen 400mg",
+          "time": "1:00 PM",
+          "status": "Taken"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Pelvic floor gentle activation",
+          "detail": "2 x 10 reps",
+          "status": "Completed"
+        },
+        {
+          "name": "Stroller walk",
+          "detail": "15 minutes",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 24, 2026",
+        "time": "11:15 AM",
+        "professional": "Dr. Elena Rostova",
+        "purpose": "2-week postpartum surgical incision check"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 77,
+          "pain": 4,
+          "mobility": 69
+        },
+        {
+          "day": "Day 2",
+          "score": 78,
+          "pain": 4,
+          "mobility": 70
+        },
+        {
+          "day": "Day 3",
+          "score": 80,
+          "pain": 4,
+          "mobility": 71
+        },
+        {
+          "day": "Day 4",
+          "score": 81,
+          "pain": 4,
+          "mobility": 72
+        },
+        {
+          "day": "Day 5",
+          "score": 82,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 6",
+          "score": 84,
+          "pain": 3,
+          "mobility": 74
+        },
+        {
+          "day": "Day 7",
+          "score": 85,
+          "pain": 3,
+          "mobility": 75
+        },
+        {
+          "day": "Day 8",
+          "score": 86,
+          "pain": 3,
+          "mobility": 76
+        },
+        {
+          "day": "Day 9",
+          "score": 87,
+          "pain": 3,
+          "mobility": 77
+        },
+        {
+          "day": "Day 10",
+          "score": 88,
+          "pain": 2,
+          "mobility": 78
+        },
+        {
+          "day": "Day 11",
+          "score": 90,
+          "pain": 2,
+          "mobility": 79
+        },
+        {
+          "day": "Day 12",
+          "score": 91,
+          "pain": 2,
+          "mobility": 80
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.91,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 80.0,
+          "exercise_adherence": 100.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_emily",
+      "doctor_id": "doc_csection",
+      "name": "Emily Taylor",
+      "age": 34,
+      "email": "emily.taylor@patient.local",
+      "address": "264 Parkside Drive, Springfield",
+      "phone": "+1 (555) 264-1964",
+      "blood_group": "O-",
+      "allergies": "Shellfish",
+      "recoveryType": "C-Section",
+      "day": 6,
+      "duration": 42,
+      "status": "on-track",
+      "score": 84,
+      "lastCheckIn": "Today",
+      "mlInsight": "Normal trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 650mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Docusate sodium 100mg",
+          "time": "8:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Gentle postural stretching",
+          "detail": "5 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Hallway walk",
+          "detail": "10 minutes",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 21, 2026",
+        "time": "1:30 PM",
+        "professional": "Dr. Elena Rostova",
+        "purpose": "Routine post-cesarean progress check"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 72,
+          "pain": 5,
+          "mobility": 60
+        },
+        {
+          "day": "Day 2",
+          "score": 74,
+          "pain": 5,
+          "mobility": 62
+        },
+        {
+          "day": "Day 3",
+          "score": 76,
+          "pain": 4,
+          "mobility": 64
+        },
+        {
+          "day": "Day 4",
+          "score": 79,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 5",
+          "score": 82,
+          "pain": 3,
+          "mobility": 68
+        },
+        {
+          "day": "Day 6",
+          "score": 84,
+          "pain": 3,
+          "mobility": 70
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Normal",
+        "confidence": 0.84,
+        "probabilities": {
+          "Normal": 0.85,
+          "On Track": 0.12,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 3.0,
+          "mobility": 70.0,
+          "exercise_adherence": 100.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_maya",
+      "doctor_id": "doc_csection",
+      "name": "Maya Anderson",
+      "age": 32,
+      "email": "maya.anderson@patient.local",
+      "address": "144 Parkside Drive, Springfield",
+      "phone": "+1 (555) 144-1844",
+      "blood_group": "O-",
+      "allergies": "Shellfish",
+      "recoveryType": "C-Section",
+      "day": 14,
+      "duration": 42,
+      "status": "delayed",
+      "score": 58,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Ibuprofen 600mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Iron Supplement 65mg",
+          "time": "12:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Diaphragmatic breathing",
+          "detail": "3 x 5 reps",
+          "status": "Completed"
+        },
+        {
+          "name": "Walking",
+          "detail": "10 minutes",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 18, 2026",
+        "time": "3:00 PM",
+        "professional": "Dr. Elena Rostova",
+        "purpose": "Fatigue and incision tenderness review"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 44,
+          "pain": 7,
+          "mobility": 44
+        },
+        {
+          "day": "Day 2",
+          "score": 45,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 3",
+          "score": 46,
+          "pain": 7,
+          "mobility": 46
+        },
+        {
+          "day": "Day 4",
+          "score": 47,
+          "pain": 7,
+          "mobility": 46
+        },
+        {
+          "day": "Day 5",
+          "score": 48,
+          "pain": 7,
+          "mobility": 47
+        },
+        {
+          "day": "Day 6",
+          "score": 49,
+          "pain": 6,
+          "mobility": 48
+        },
+        {
+          "day": "Day 7",
+          "score": 50,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 8",
+          "score": 52,
+          "pain": 6,
+          "mobility": 50
+        },
+        {
+          "day": "Day 9",
+          "score": 53,
+          "pain": 6,
+          "mobility": 51
+        },
+        {
+          "day": "Day 10",
+          "score": 54,
+          "pain": 6,
+          "mobility": 52
+        },
+        {
+          "day": "Day 11",
+          "score": 55,
+          "pain": 6,
+          "mobility": 52
+        },
+        {
+          "day": "Day 12",
+          "score": 56,
+          "pain": 5,
+          "mobility": 53
+        },
+        {
+          "day": "Day 13",
+          "score": 57,
+          "pain": 5,
+          "mobility": 54
+        },
+        {
+          "day": "Day 14",
+          "score": 58,
+          "pain": 5,
+          "mobility": 55
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.72,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 55.0,
+          "exercise_adherence": 60.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_csection_4",
+      "doctor_id": "doc_csection",
+      "name": "Aisha Khan",
+      "age": 30,
+      "email": "aisha.khan@patient.local",
+      "address": "723 Cedar Lane, Springfield",
+      "phone": "+1 (555) 723-2423",
+      "blood_group": "A+",
+      "allergies": "Penicillin",
+      "recoveryType": "C-Section",
+      "day": 14,
+      "duration": 42,
+      "status": "on-track",
+      "score": 86,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Ibuprofen 400mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Prenatal Multivitamin",
+          "time": "12:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Gentle walking",
+          "detail": "15 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Pelvic floor exercise",
+          "detail": "2 x 10 reps",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 18, 2026",
+        "time": "2:00 PM",
+        "professional": "Dr. Elena Rostova",
+        "purpose": "Postpartum incision and recovery review"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 72,
+          "pain": 4,
+          "mobility": 65
+        },
+        {
+          "day": "Day 2",
+          "score": 73,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 3",
+          "score": 74,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 4",
+          "score": 75,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 5",
+          "score": 76,
+          "pain": 4,
+          "mobility": 68
+        },
+        {
+          "day": "Day 6",
+          "score": 77,
+          "pain": 3,
+          "mobility": 69
+        },
+        {
+          "day": "Day 7",
+          "score": 78,
+          "pain": 3,
+          "mobility": 70
+        },
+        {
+          "day": "Day 8",
+          "score": 80,
+          "pain": 3,
+          "mobility": 71
+        },
+        {
+          "day": "Day 9",
+          "score": 81,
+          "pain": 3,
+          "mobility": 72
+        },
+        {
+          "day": "Day 10",
+          "score": 82,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 11",
+          "score": 83,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 12",
+          "score": 84,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 13",
+          "score": 85,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 14",
+          "score": 86,
+          "pain": 2,
+          "mobility": 76
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.86,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 76.0,
+          "exercise_adherence": 95.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_csection_5",
+      "doctor_id": "doc_csection",
+      "name": "Grace Turner",
+      "age": 35,
+      "email": "grace.turner@patient.local",
+      "address": "724 Lakeview Road, Springfield",
+      "phone": "+1 (555) 724-2424",
+      "blood_group": "B+",
+      "allergies": "Latex",
+      "recoveryType": "C-Section",
+      "day": 15,
+      "duration": 42,
+      "status": "delayed",
+      "score": 66,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Ibuprofen 400mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Prenatal Multivitamin",
+          "time": "12:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Gentle walking",
+          "detail": "15 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Pelvic floor exercise",
+          "detail": "2 x 10 reps",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 12, 2026",
+        "time": "10:15 AM",
+        "professional": "Dr. Elena Rostova",
+        "purpose": "Postpartum incision and recovery review"
+      },
+      "history": [
+        {
+          "day": "Day 2",
+          "score": 53,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 3",
+          "score": 54,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 4",
+          "score": 55,
+          "pain": 7,
+          "mobility": 46
+        },
+        {
+          "day": "Day 5",
+          "score": 56,
+          "pain": 7,
+          "mobility": 47
+        },
+        {
+          "day": "Day 6",
+          "score": 57,
+          "pain": 6,
+          "mobility": 48
+        },
+        {
+          "day": "Day 7",
+          "score": 58,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 8",
+          "score": 59,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 9",
+          "score": 60,
+          "pain": 6,
+          "mobility": 50
+        },
+        {
+          "day": "Day 10",
+          "score": 61,
+          "pain": 6,
+          "mobility": 51
+        },
+        {
+          "day": "Day 11",
+          "score": 62,
+          "pain": 6,
+          "mobility": 52
+        },
+        {
+          "day": "Day 12",
+          "score": 63,
+          "pain": 6,
+          "mobility": 53
+        },
+        {
+          "day": "Day 13",
+          "score": 64,
+          "pain": 5,
+          "mobility": 53
+        },
+        {
+          "day": "Day 14",
+          "score": 65,
+          "pain": 5,
+          "mobility": 54
+        },
+        {
+          "day": "Day 15",
+          "score": 66,
+          "pain": 5,
+          "mobility": 55
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.71,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 55.0,
+          "exercise_adherence": 70.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_robert",
+      "doctor_id": "doc_cabg",
+      "name": "Robert Chen",
+      "age": 62,
+      "email": "robert.chen@patient.local",
+      "address": "374 Maple Avenue, Springfield",
+      "phone": "+1 (555) 374-2074",
+      "blood_group": "O+",
+      "allergies": "No known allergies",
+      "recoveryType": "CABG",
+      "day": 21,
+      "duration": 56,
+      "status": "on-track",
+      "score": 79,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Metoprolol 25mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Aspirin 81mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Atorvastatin 40mg",
+          "time": "8:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Cardiac rehab walking",
+          "detail": "20 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Incentive spirometry",
+          "detail": "10 breaths",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 28, 2026",
+        "time": "10:30 AM",
+        "professional": "Dr. Marcus Vance",
+        "purpose": "Cardiac rehabilitation & sternal check"
+      },
+      "history": [
+        {
+          "day": "Day 8",
+          "score": 70,
+          "pain": 4,
+          "mobility": 61
+        },
+        {
+          "day": "Day 9",
+          "score": 70,
+          "pain": 3,
+          "mobility": 61
+        },
+        {
+          "day": "Day 10",
+          "score": 71,
+          "pain": 3,
+          "mobility": 62
+        },
+        {
+          "day": "Day 11",
+          "score": 72,
+          "pain": 3,
+          "mobility": 62
+        },
+        {
+          "day": "Day 12",
+          "score": 73,
+          "pain": 3,
+          "mobility": 63
+        },
+        {
+          "day": "Day 13",
+          "score": 73,
+          "pain": 3,
+          "mobility": 63
+        },
+        {
+          "day": "Day 14",
+          "score": 74,
+          "pain": 3,
+          "mobility": 64
+        },
+        {
+          "day": "Day 15",
+          "score": 75,
+          "pain": 3,
+          "mobility": 65
+        },
+        {
+          "day": "Day 16",
+          "score": 75,
+          "pain": 3,
+          "mobility": 65
+        },
+        {
+          "day": "Day 17",
+          "score": 76,
+          "pain": 2,
+          "mobility": 66
+        },
+        {
+          "day": "Day 18",
+          "score": 77,
+          "pain": 2,
+          "mobility": 66
+        },
+        {
+          "day": "Day 19",
+          "score": 78,
+          "pain": 2,
+          "mobility": 67
+        },
+        {
+          "day": "Day 20",
+          "score": 78,
+          "pain": 2,
+          "mobility": 67
+        },
+        {
+          "day": "Day 21",
+          "score": 79,
+          "pain": 2,
+          "mobility": 68
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.79,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 68.0,
+          "exercise_adherence": 95.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_james",
+      "doctor_id": "doc_cabg",
+      "name": "James Walker",
+      "age": 58,
+      "email": "james.walker@patient.local",
+      "address": "248 Maple Avenue, Springfield",
+      "phone": "+1 (555) 248-1948",
+      "blood_group": "O+",
+      "allergies": "No known allergies",
+      "recoveryType": "CABG",
+      "day": 12,
+      "duration": 56,
+      "status": "concerning",
+      "score": 46,
+      "lastCheckIn": "Today",
+      "mlInsight": "Concerning trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Metoprolol 50mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Furosemide 20mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Aspirin 81mg",
+          "time": "12:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Assisted hallway walking",
+          "detail": "10 minutes",
+          "status": "Pending"
+        },
+        {
+          "name": "Leg elevation",
+          "detail": "3 x 20 minutes",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 15, 2026",
+        "time": "9:30 AM",
+        "professional": "Dr. Marcus Vance",
+        "purpose": "Review shortness of breath & bilateral leg edema"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 32,
+          "pain": 8,
+          "mobility": 31
+        },
+        {
+          "day": "Day 2",
+          "score": 34,
+          "pain": 8,
+          "mobility": 32
+        },
+        {
+          "day": "Day 3",
+          "score": 35,
+          "pain": 8,
+          "mobility": 33
+        },
+        {
+          "day": "Day 4",
+          "score": 36,
+          "pain": 8,
+          "mobility": 34
+        },
+        {
+          "day": "Day 5",
+          "score": 37,
+          "pain": 7,
+          "mobility": 35
+        },
+        {
+          "day": "Day 6",
+          "score": 38,
+          "pain": 7,
+          "mobility": 36
+        },
+        {
+          "day": "Day 7",
+          "score": 40,
+          "pain": 7,
+          "mobility": 37
+        },
+        {
+          "day": "Day 8",
+          "score": 41,
+          "pain": 7,
+          "mobility": 38
+        },
+        {
+          "day": "Day 9",
+          "score": 42,
+          "pain": 7,
+          "mobility": 39
+        },
+        {
+          "day": "Day 10",
+          "score": 44,
+          "pain": 6,
+          "mobility": 40
+        },
+        {
+          "day": "Day 11",
+          "score": 45,
+          "pain": 6,
+          "mobility": 41
+        },
+        {
+          "day": "Day 12",
+          "score": 46,
+          "pain": 6,
+          "mobility": 42
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Concerning",
+        "confidence": 0.83,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.08,
+          "Concerning": 0.81
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": true,
+        "metric_deltas": {
+          "pain": 2.0,
+          "mobility": -15.0,
+          "exercise_adherence": -30.0,
+          "fatigue": 2.5,
+          "medication_adherence": -25.0
+        },
+        "current_metrics": {
+          "pain": 6.0,
+          "mobility": 42.0,
+          "exercise_adherence": 60.0,
+          "sleep_hours": 7.0,
+          "fatigue": 7.5,
+          "medication_adherence": 60.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_david",
+      "doctor_id": "doc_cabg",
+      "name": "David Brown",
+      "age": 67,
+      "email": "david.brown@patient.local",
+      "address": "240 Parkside Drive, Springfield",
+      "phone": "+1 (555) 240-1940",
+      "blood_group": "O-",
+      "allergies": "Shellfish",
+      "recoveryType": "CABG",
+      "day": 35,
+      "duration": 56,
+      "status": "on-track",
+      "score": 86,
+      "lastCheckIn": "Today",
+      "mlInsight": "Normal trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Metoprolol 25mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Clopidogrel 75mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Treadmill walking",
+          "detail": "25 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Light resistance band",
+          "detail": "2 x 10 reps",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 04, 2026",
+        "time": "11:00 AM",
+        "professional": "Dr. Marcus Vance",
+        "purpose": "6-week cardiac milestone & stress echo"
+      },
+      "history": [
+        {
+          "day": "Day 22",
+          "score": 80,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 23",
+          "score": 81,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 24",
+          "score": 81,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 25",
+          "score": 82,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 26",
+          "score": 82,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 27",
+          "score": 83,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 28",
+          "score": 83,
+          "pain": 2,
+          "mobility": 76
+        },
+        {
+          "day": "Day 29",
+          "score": 83,
+          "pain": 1,
+          "mobility": 76
+        },
+        {
+          "day": "Day 30",
+          "score": 84,
+          "pain": 1,
+          "mobility": 76
+        },
+        {
+          "day": "Day 31",
+          "score": 84,
+          "pain": 1,
+          "mobility": 77
+        },
+        {
+          "day": "Day 32",
+          "score": 85,
+          "pain": 1,
+          "mobility": 77
+        },
+        {
+          "day": "Day 33",
+          "score": 85,
+          "pain": 1,
+          "mobility": 77
+        },
+        {
+          "day": "Day 34",
+          "score": 86,
+          "pain": 1,
+          "mobility": 78
+        },
+        {
+          "day": "Day 35",
+          "score": 86,
+          "pain": 1,
+          "mobility": 78
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Normal",
+        "confidence": 0.86,
+        "probabilities": {
+          "Normal": 0.85,
+          "On Track": 0.12,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 1.0,
+          "mobility": 78.0,
+          "exercise_adherence": 100.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_cabg_4",
+      "doctor_id": "doc_cabg",
+      "name": "Michael Reed",
+      "age": 64,
+      "email": "michael.reed@patient.local",
+      "address": "264 Parkside Drive, Springfield",
+      "phone": "+1 (555) 264-1964",
+      "blood_group": "O-",
+      "allergies": "Shellfish",
+      "recoveryType": "CABG",
+      "day": 14,
+      "duration": 56,
+      "status": "on-track",
+      "score": 86,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Aspirin 81mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Metoprolol 25mg",
+          "time": "8:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Cardiac rehabilitation walk",
+          "detail": "20 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Incentive spirometry",
+          "detail": "10 breaths",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 18, 2026",
+        "time": "2:00 PM",
+        "professional": "Dr. Marcus Vance",
+        "purpose": "Cardiac rehabilitation and sternal recovery review"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 72,
+          "pain": 4,
+          "mobility": 65
+        },
+        {
+          "day": "Day 2",
+          "score": 73,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 3",
+          "score": 74,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 4",
+          "score": 75,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 5",
+          "score": 76,
+          "pain": 4,
+          "mobility": 68
+        },
+        {
+          "day": "Day 6",
+          "score": 77,
+          "pain": 3,
+          "mobility": 69
+        },
+        {
+          "day": "Day 7",
+          "score": 78,
+          "pain": 3,
+          "mobility": 70
+        },
+        {
+          "day": "Day 8",
+          "score": 80,
+          "pain": 3,
+          "mobility": 71
+        },
+        {
+          "day": "Day 9",
+          "score": 81,
+          "pain": 3,
+          "mobility": 72
+        },
+        {
+          "day": "Day 10",
+          "score": 82,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 11",
+          "score": 83,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 12",
+          "score": 84,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 13",
+          "score": 85,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 14",
+          "score": 86,
+          "pain": 2,
+          "mobility": 76
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.86,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 76.0,
+          "exercise_adherence": 95.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_cabg_5",
+      "doctor_id": "doc_cabg",
+      "name": "Patricia Moore",
+      "age": 60,
+      "email": "patricia.moore@patient.local",
+      "address": "265 Meadow Court, Springfield",
+      "phone": "+1 (555) 265-1965",
+      "blood_group": "A-",
+      "allergies": "No known allergies",
+      "recoveryType": "CABG",
+      "day": 15,
+      "duration": 56,
+      "status": "delayed",
+      "score": 66,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Aspirin 81mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Metoprolol 25mg",
+          "time": "8:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Cardiac rehabilitation walk",
+          "detail": "20 minutes",
+          "status": "Completed"
+        },
+        {
+          "name": "Incentive spirometry",
+          "detail": "10 breaths",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 12, 2026",
+        "time": "10:15 AM",
+        "professional": "Dr. Marcus Vance",
+        "purpose": "Cardiac rehabilitation and sternal recovery review"
+      },
+      "history": [
+        {
+          "day": "Day 2",
+          "score": 53,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 3",
+          "score": 54,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 4",
+          "score": 55,
+          "pain": 7,
+          "mobility": 46
+        },
+        {
+          "day": "Day 5",
+          "score": 56,
+          "pain": 7,
+          "mobility": 47
+        },
+        {
+          "day": "Day 6",
+          "score": 57,
+          "pain": 6,
+          "mobility": 48
+        },
+        {
+          "day": "Day 7",
+          "score": 58,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 8",
+          "score": 59,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 9",
+          "score": 60,
+          "pain": 6,
+          "mobility": 50
+        },
+        {
+          "day": "Day 10",
+          "score": 61,
+          "pain": 6,
+          "mobility": 51
+        },
+        {
+          "day": "Day 11",
+          "score": 62,
+          "pain": 6,
+          "mobility": 52
+        },
+        {
+          "day": "Day 12",
+          "score": 63,
+          "pain": 6,
+          "mobility": 53
+        },
+        {
+          "day": "Day 13",
+          "score": 64,
+          "pain": 5,
+          "mobility": 53
+        },
+        {
+          "day": "Day 14",
+          "score": 65,
+          "pain": 5,
+          "mobility": 54
+        },
+        {
+          "day": "Day 15",
+          "score": 66,
+          "pain": 5,
+          "mobility": 55
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.71,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 55.0,
+          "exercise_adherence": 70.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_shivam",
+      "doctor_id": "doc_kneereplacement",
+      "name": "Shivam Sharma",
+      "age": 36,
+      "email": "shivam.sharma@patient.local",
+      "address": "368 Maple Avenue, Springfield",
+      "phone": "+1 (555) 368-2068",
+      "blood_group": "O+",
+      "allergies": "No known allergies",
+      "recoveryType": "Knee Replacement",
+      "day": 14,
+      "duration": 42,
+      "status": "on-track",
+      "score": 85,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Meloxicam 15mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Knee flexion extension ROM",
+          "detail": "3 x 12 reps",
+          "status": "Completed"
+        },
+        {
+          "name": "Stationary cycling",
+          "detail": "15 minutes",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 22, 2026",
+        "time": "10:30 AM",
+        "professional": "Dr. Daksh Patel",
+        "purpose": "Orthopedic range-of-motion review"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 71,
+          "pain": 4,
+          "mobility": 64
+        },
+        {
+          "day": "Day 2",
+          "score": 72,
+          "pain": 4,
+          "mobility": 65
+        },
+        {
+          "day": "Day 3",
+          "score": 73,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 4",
+          "score": 74,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 5",
+          "score": 75,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 6",
+          "score": 76,
+          "pain": 3,
+          "mobility": 68
+        },
+        {
+          "day": "Day 7",
+          "score": 78,
+          "pain": 3,
+          "mobility": 69
+        },
+        {
+          "day": "Day 8",
+          "score": 79,
+          "pain": 3,
+          "mobility": 70
+        },
+        {
+          "day": "Day 9",
+          "score": 80,
+          "pain": 3,
+          "mobility": 71
+        },
+        {
+          "day": "Day 10",
+          "score": 81,
+          "pain": 3,
+          "mobility": 72
+        },
+        {
+          "day": "Day 11",
+          "score": 82,
+          "pain": 3,
+          "mobility": 72
+        },
+        {
+          "day": "Day 12",
+          "score": 83,
+          "pain": 2,
+          "mobility": 73
+        },
+        {
+          "day": "Day 13",
+          "score": 84,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 14",
+          "score": 85,
+          "pain": 2,
+          "mobility": 75
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.85,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 75.0,
+          "exercise_adherence": 100.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_emma",
+      "doctor_id": "doc_kneereplacement",
+      "name": "Emma White",
+      "age": 52,
+      "email": "emma.white@patient.local",
+      "address": "136 Lakeview Road, Springfield",
+      "phone": "+1 (555) 136-1836",
+      "blood_group": "B+",
+      "allergies": "Latex",
+      "recoveryType": "Knee Replacement",
+      "day": 18,
+      "duration": 42,
+      "status": "delayed",
+      "score": 64,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Celecoxib 200mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "1:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Quadriceps sets",
+          "detail": "3 x 10 reps",
+          "status": "Completed"
+        },
+        {
+          "name": "Heel slides",
+          "detail": "3 x 10 reps",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 19, 2026",
+        "time": "2:00 PM",
+        "professional": "Dr. Daksh Patel",
+        "purpose": "Physical therapy review for persistent knee stiffness"
+      },
+      "history": [
+        {
+          "day": "Day 5",
+          "score": 53,
+          "pain": 7,
+          "mobility": 43
+        },
+        {
+          "day": "Day 6",
+          "score": 54,
+          "pain": 7,
+          "mobility": 44
+        },
+        {
+          "day": "Day 7",
+          "score": 55,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 8",
+          "score": 56,
+          "pain": 6,
+          "mobility": 45
+        },
+        {
+          "day": "Day 9",
+          "score": 56,
+          "pain": 6,
+          "mobility": 46
+        },
+        {
+          "day": "Day 10",
+          "score": 57,
+          "pain": 6,
+          "mobility": 47
+        },
+        {
+          "day": "Day 11",
+          "score": 58,
+          "pain": 6,
+          "mobility": 47
+        },
+        {
+          "day": "Day 12",
+          "score": 59,
+          "pain": 6,
+          "mobility": 48
+        },
+        {
+          "day": "Day 13",
+          "score": 60,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 14",
+          "score": 61,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 15",
+          "score": 62,
+          "pain": 5,
+          "mobility": 50
+        },
+        {
+          "day": "Day 16",
+          "score": 62,
+          "pain": 5,
+          "mobility": 51
+        },
+        {
+          "day": "Day 17",
+          "score": 63,
+          "pain": 5,
+          "mobility": 51
+        },
+        {
+          "day": "Day 18",
+          "score": 64,
+          "pain": 5,
+          "mobility": 52
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.69,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 52.0,
+          "exercise_adherence": 70.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_lucas",
+      "doctor_id": "doc_kneereplacement",
+      "name": "Lucas Harris",
+      "age": 48,
+      "email": "lucas.harris@patient.local",
+      "address": "256 Lakeview Road, Springfield",
+      "phone": "+1 (555) 256-1956",
+      "blood_group": "B+",
+      "allergies": "Latex",
+      "recoveryType": "Knee Replacement",
+      "day": 7,
+      "duration": 42,
+      "status": "on-track",
+      "score": 89,
+      "lastCheckIn": "Today",
+      "mlInsight": "Normal trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Aspirin 81mg (DVT prophylaxis)",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "12:00 PM",
+          "status": "Taken"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Ankle pumps",
+          "detail": "20 reps every hour",
+          "status": "Completed"
+        },
+        {
+          "name": "Straight leg raises",
+          "detail": "3 x 10 reps",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "October 25, 2026",
+        "time": "11:30 AM",
+        "professional": "Dr. Daksh Patel",
+        "purpose": "1-week surgical staple check & PT progress"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 76,
+          "pain": 5,
+          "mobility": 55
+        },
+        {
+          "day": "Day 2",
+          "score": 78,
+          "pain": 5,
+          "mobility": 56
+        },
+        {
+          "day": "Day 3",
+          "score": 80,
+          "pain": 4,
+          "mobility": 58
+        },
+        {
+          "day": "Day 4",
+          "score": 83,
+          "pain": 4,
+          "mobility": 60
+        },
+        {
+          "day": "Day 5",
+          "score": 85,
+          "pain": 4,
+          "mobility": 62
+        },
+        {
+          "day": "Day 6",
+          "score": 87,
+          "pain": 3,
+          "mobility": 63
+        },
+        {
+          "day": "Day 7",
+          "score": 89,
+          "pain": 3,
+          "mobility": 65
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Normal",
+        "confidence": 0.89,
+        "probabilities": {
+          "Normal": 0.85,
+          "On Track": 0.12,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 3.0,
+          "mobility": 65.0,
+          "exercise_adherence": 100.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_kneereplacement_4",
+      "doctor_id": "doc_kneereplacement",
+      "name": "Priya Nair",
+      "age": 57,
+      "email": "priya.nair@patient.local",
+      "address": "654 Maple Avenue, Springfield",
+      "phone": "+1 (555) 654-3154",
+      "blood_group": "O+",
+      "allergies": "No known allergies",
+      "recoveryType": "Knee Replacement",
+      "day": 14,
+      "duration": 42,
+      "status": "on-track",
+      "score": 86,
+      "lastCheckIn": "Today",
+      "mlInsight": "On Track trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Aspirin 81mg",
+          "time": "8:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Heel slides",
+          "detail": "3 x 10 reps",
+          "status": "Completed"
+        },
+        {
+          "name": "Supported walking",
+          "detail": "15 minutes",
+          "status": "Completed"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 18, 2026",
+        "time": "2:00 PM",
+        "professional": "Dr. Daksh Patel",
+        "purpose": "Orthopedic range-of-motion and incision review"
+      },
+      "history": [
+        {
+          "day": "Day 1",
+          "score": 72,
+          "pain": 4,
+          "mobility": 65
+        },
+        {
+          "day": "Day 2",
+          "score": 73,
+          "pain": 4,
+          "mobility": 66
+        },
+        {
+          "day": "Day 3",
+          "score": 74,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 4",
+          "score": 75,
+          "pain": 4,
+          "mobility": 67
+        },
+        {
+          "day": "Day 5",
+          "score": 76,
+          "pain": 4,
+          "mobility": 68
+        },
+        {
+          "day": "Day 6",
+          "score": 77,
+          "pain": 3,
+          "mobility": 69
+        },
+        {
+          "day": "Day 7",
+          "score": 78,
+          "pain": 3,
+          "mobility": 70
+        },
+        {
+          "day": "Day 8",
+          "score": 80,
+          "pain": 3,
+          "mobility": 71
+        },
+        {
+          "day": "Day 9",
+          "score": 81,
+          "pain": 3,
+          "mobility": 72
+        },
+        {
+          "day": "Day 10",
+          "score": 82,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 11",
+          "score": 83,
+          "pain": 3,
+          "mobility": 73
+        },
+        {
+          "day": "Day 12",
+          "score": 84,
+          "pain": 2,
+          "mobility": 74
+        },
+        {
+          "day": "Day 13",
+          "score": 85,
+          "pain": 2,
+          "mobility": 75
+        },
+        {
+          "day": "Day 14",
+          "score": 86,
+          "pain": 2,
+          "mobility": 76
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "On Track",
+        "confidence": 0.86,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.85,
+          "Delayed": 0.08,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": -0.5,
+          "mobility": 4.0,
+          "exercise_adherence": 5.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 2.0,
+          "mobility": 76.0,
+          "exercise_adherence": 95.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    },
+    {
+      "id": "pat_kneereplacement_5",
+      "doctor_id": "doc_kneereplacement",
+      "name": "George Allen",
+      "age": 69,
+      "email": "george.allen@patient.local",
+      "address": "655 Cedar Lane, Springfield",
+      "phone": "+1 (555) 655-3155",
+      "blood_group": "A+",
+      "allergies": "Penicillin",
+      "recoveryType": "Knee Replacement",
+      "day": 15,
+      "duration": 42,
+      "status": "delayed",
+      "score": 66,
+      "lastCheckIn": "Today",
+      "mlInsight": "Delayed trajectory",
+      "action": "View",
+      "medications": [
+        {
+          "name": "Acetaminophen 500mg",
+          "time": "8:00 AM",
+          "status": "Taken"
+        },
+        {
+          "name": "Aspirin 81mg",
+          "time": "8:00 PM",
+          "status": "Pending"
+        }
+      ],
+      "exercises": [
+        {
+          "name": "Heel slides",
+          "detail": "3 x 10 reps",
+          "status": "Completed"
+        },
+        {
+          "name": "Supported walking",
+          "detail": "15 minutes",
+          "status": "Pending"
+        }
+      ],
+      "nextAppointment": {
+        "date": "November 12, 2026",
+        "time": "10:15 AM",
+        "professional": "Dr. Daksh Patel",
+        "purpose": "Orthopedic range-of-motion and incision review"
+      },
+      "history": [
+        {
+          "day": "Day 2",
+          "score": 53,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 3",
+          "score": 54,
+          "pain": 7,
+          "mobility": 45
+        },
+        {
+          "day": "Day 4",
+          "score": 55,
+          "pain": 7,
+          "mobility": 46
+        },
+        {
+          "day": "Day 5",
+          "score": 56,
+          "pain": 7,
+          "mobility": 47
+        },
+        {
+          "day": "Day 6",
+          "score": 57,
+          "pain": 6,
+          "mobility": 48
+        },
+        {
+          "day": "Day 7",
+          "score": 58,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 8",
+          "score": 59,
+          "pain": 6,
+          "mobility": 49
+        },
+        {
+          "day": "Day 9",
+          "score": 60,
+          "pain": 6,
+          "mobility": 50
+        },
+        {
+          "day": "Day 10",
+          "score": 61,
+          "pain": 6,
+          "mobility": 51
+        },
+        {
+          "day": "Day 11",
+          "score": 62,
+          "pain": 6,
+          "mobility": 52
+        },
+        {
+          "day": "Day 12",
+          "score": 63,
+          "pain": 6,
+          "mobility": 53
+        },
+        {
+          "day": "Day 13",
+          "score": 64,
+          "pain": 5,
+          "mobility": 53
+        },
+        {
+          "day": "Day 14",
+          "score": 65,
+          "pain": 5,
+          "mobility": 54
+        },
+        {
+          "day": "Day 15",
+          "score": 66,
+          "pain": 5,
+          "mobility": 55
+        }
+      ],
+      "latest_prediction": {
+        "trajectory": "Delayed",
+        "confidence": 0.71,
+        "probabilities": {
+          "Normal": 0.1,
+          "On Track": 0.12,
+          "Delayed": 0.7,
+          "Concerning": 0.05
+        },
+        "submitted_at": "2026-11-27T11:52:14.156289+00:00",
+        "fever_alert": false,
+        "metric_deltas": {
+          "pain": 1.0,
+          "mobility": -8.0,
+          "exercise_adherence": -15.0,
+          "fatigue": 0.0,
+          "medication_adherence": 0.0
+        },
+        "current_metrics": {
+          "pain": 5.0,
+          "mobility": 55.0,
+          "exercise_adherence": 70.0,
+          "sleep_hours": 7.0,
+          "fatigue": 4.0,
+          "medication_adherence": 100.0
+        }
+      },
+      "care_team_notes": []
+    }
+  ],
+  "alerts": [
+    {
+      "id": "alt_pat_olivia",
+      "patient": "Olivia Davis",
+      "patient_id": "pat_olivia",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "Appendectomy",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 Olivia Davis",
+      "description": "Progress markers below expected benchmark on post-op day 8. Consider therapy adjustment."
+    },
+    {
+      "id": "alt_pat_ethan",
+      "patient": "Ethan Wilson",
+      "patient_id": "pat_ethan",
+      "type": "Anomaly",
+      "severity": "High",
+      "recoveryType": "Appendectomy",
+      "date": "Today",
+      "title": "Unusual recovery trajectory detected \u2014 Ethan Wilson",
+      "description": "Significant pain spike and mobility decrease on post-op day 3. Clinical follow-up recommended."
+    },
+    {
+      "id": "alt_pat_appendectomy_5",
+      "patient": "Daniel Kim",
+      "patient_id": "pat_appendectomy_5",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "Appendectomy",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 Daniel Kim",
+      "description": "Progress markers below expected benchmark on post-op day 15. Consider therapy adjustment."
+    },
+    {
+      "id": "alt_pat_maya",
+      "patient": "Maya Anderson",
+      "patient_id": "pat_maya",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "C-Section",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 Maya Anderson",
+      "description": "Progress markers below expected benchmark on post-op day 14. Consider therapy adjustment."
+    },
+    {
+      "id": "alt_pat_csection_5",
+      "patient": "Grace Turner",
+      "patient_id": "pat_csection_5",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "C-Section",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 Grace Turner",
+      "description": "Progress markers below expected benchmark on post-op day 15. Consider therapy adjustment."
+    },
+    {
+      "id": "alt_pat_james",
+      "patient": "James Walker",
+      "patient_id": "pat_james",
+      "type": "Anomaly",
+      "severity": "High",
+      "recoveryType": "CABG",
+      "date": "Today",
+      "title": "Unusual recovery trajectory detected \u2014 James Walker",
+      "description": "Significant pain spike and mobility decrease on post-op day 12. Clinical follow-up recommended."
+    },
+    {
+      "id": "alt_pat_cabg_5",
+      "patient": "Patricia Moore",
+      "patient_id": "pat_cabg_5",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "CABG",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 Patricia Moore",
+      "description": "Progress markers below expected benchmark on post-op day 15. Consider therapy adjustment."
+    },
+    {
+      "id": "alt_pat_emma",
+      "patient": "Emma White",
+      "patient_id": "pat_emma",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "Knee Replacement",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 Emma White",
+      "description": "Progress markers below expected benchmark on post-op day 18. Consider therapy adjustment."
+    },
+    {
+      "id": "alt_pat_kneereplacement_5",
+      "patient": "George Allen",
+      "patient_id": "pat_kneereplacement_5",
+      "type": "Delayed",
+      "severity": "Medium",
+      "recoveryType": "Knee Replacement",
+      "date": "Today",
+      "title": "Delayed recovery progression \u2014 George Allen",
+      "description": "Progress markers below expected benchmark on post-op day 15. Consider therapy adjustment."
+    }
+  ],
+  "settings": {
+    "clinic_name": "RecoverCare Surgical Recovery Center",
+    "fever_threshold_c": 38.0,
+    "pain_spike_threshold": 2.0,
+    "mobility_drop_threshold": 15.0,
+    "ml_confidence_threshold": 0.75,
+    "email_notifications": true,
+    "sms_alerts": true,
+    "emergency_phone": "+1 (800) 555-CARE"
+  }
+}
